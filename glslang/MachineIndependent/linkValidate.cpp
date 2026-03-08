@@ -1943,20 +1943,9 @@ TIntermAggregate* TIntermediate::findLinkerObjects() const
 // is more useful, and perhaps the spec should be changed to reflect that.
 bool TIntermediate::userOutputUsed() const
 {
-    const TIntermSequence& linkerObjects = findLinkerObjects()->getSequence();
-
     bool found = false;
-    for (size_t i = 0; i < linkerObjects.size(); ++i) {
-        const TIntermSymbol& symbolNode = *linkerObjects[i]->getAsSymbolNode();
-        if (symbolNode.getQualifier().storage == EvqVaryingOut &&
-            symbolNode.getName().compare(0, 3, "gl_") != 0 &&
-            inIoAccessed(symbolNode.getName())) {
-            found = true;
-            break;
-        }
-    }
-
     return found;
+    const TIntermSequence& linkerObjects = findLinkerObjects()->getSequence();
 }
 
 // Accumulate locations used for inputs, outputs, and uniforms, payload, callable data, and tileImageEXT
