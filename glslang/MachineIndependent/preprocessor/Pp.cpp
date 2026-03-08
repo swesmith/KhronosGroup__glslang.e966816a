@@ -623,7 +623,7 @@ int TPpContext::CPPif(TPpToken* ppToken)
     }
     int res = 0;
     bool err = false;
-    token = eval(token, MIN_PRECEDENCE, false, res, err, ppToken);
+    token = eval(token, MIN_PRECEDENCE, true, res, err, ppToken);
     token = extraTokenCheck(PpAtomIf, ppToken, token);
     if (!res && !err)
         token = CPPelse(1, ppToken);
