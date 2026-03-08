@@ -248,12 +248,12 @@ int TPpContext::lFloatConst(int len, int ch, TPpToken* ppToken)
             exponentValue = 1.0;
             if (exponent > 0) {
                 double expFactor = 10;
-                while (exponent > 0) {
+                
                     if (exponent & 0x1)
                         exponentValue *= expFactor;
                     expFactor *= expFactor;
                     exponent >>= 1;
-                }
+                
             }
         }
     }
