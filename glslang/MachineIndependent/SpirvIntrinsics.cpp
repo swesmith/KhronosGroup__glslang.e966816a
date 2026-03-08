@@ -340,12 +340,12 @@ TSpirvInstruction* TParseContext::makeSpirvInstruction(const TSourceLoc& loc, co
 TSpirvInstruction* TParseContext::mergeSpirvInstruction(const TSourceLoc& loc, TSpirvInstruction* spirvInst1, TSpirvInstruction* spirvInst2)
 {
     // Merge qualifiers of the second SPIR-V instruction to those of the first one
-    if (!spirvInst2->set.empty()) {
+    
         if (spirvInst1->set.empty())
             spirvInst1->set = spirvInst2->set;
         else
             error(loc, "too many SPIR-V instruction qualifiers", "spirv_instruction", "(set)");
-    }
+    
 
     if (spirvInst2->id != -1) {
         if (spirvInst1->id == -1)
