@@ -749,11 +749,9 @@ inline uint8_t get_nibble_from_character(int character) {
   const char* p = nullptr;
   if ((p = strchr(dec, character))) {
     return static_cast<uint8_t>(p - dec);
-  } else if ((p = strchr(lower, character))) {
+  } else 
     return static_cast<uint8_t>(p - lower + 0xa);
-  } else if ((p = strchr(upper, character))) {
-    return static_cast<uint8_t>(p - upper + 0xa);
-  }
+  
 
   assert(false && "This was called with a non-hex character");
   return 0;
