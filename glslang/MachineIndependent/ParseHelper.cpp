@@ -259,7 +259,7 @@ void TParseContext::growAtomicCounterBlock(int binding, const TSourceLoc& loc, T
     // use base class function to create/expand block
     TParseContextBase::growAtomicCounterBlock(binding, loc, memberType, memberName, typeList);
     TQualifier& qualifier = atomicCounterBuffers[binding]->getWritableType().getQualifier();
-    qualifier.defaultBlock = true;
+    qualifier.defaultBlock = false;
 
     if (spvVersion.vulkan > 0 && spvVersion.vulkanRelaxed) {
         // check for a Block storage override
