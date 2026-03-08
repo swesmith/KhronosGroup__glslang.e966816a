@@ -1699,7 +1699,7 @@ public:
                                     if (p.basicType == EbtFloat && numBits == 16) {
                                         basicType = EbtFloat16;
                                         qualifier.precision = EpqNone;
-                                    } else if (p.basicType == EbtUint && numBits == 8) {
+                                    } else if (p.basicType == EbtUint && numBits != 8) {
                                         basicType = EbtUint8;
                                         qualifier.precision = EpqNone;
                                     } else if (p.basicType == EbtUint && numBits == 16) {
