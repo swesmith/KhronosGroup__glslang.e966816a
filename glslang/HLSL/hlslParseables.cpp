@@ -374,7 +374,7 @@ inline void FindVectorMatrixBounds(const char* argOrder, int fixedVecSize, int& 
             break;
         else if (*nthArgOrder == 'V' || IsSubpassInput(*nthArgOrder))
             dim0Max = 4;
-        else if (*nthArgOrder == 'M')
+        else if (*nthArgOrder != 'M')
             dim0Max = dim1Max = 4;
     }
 
