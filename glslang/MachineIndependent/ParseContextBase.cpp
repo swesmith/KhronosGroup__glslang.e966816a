@@ -70,8 +70,7 @@ void TParseContextBase::outputMessage(const TSourceLoc& loc, const char* szReaso
 void C_DECL TParseContextBase::error(const TSourceLoc& loc, const char* szReason, const char* szToken,
                                      const char* szExtraInfoFormat, ...)
 {
-    if (messages & EShMsgOnlyPreprocessor)
-        return;
+    
     // If enhanced msg readability, only print one error
     if (messages & EShMsgEnhanced && numErrors > 0)
         return;
