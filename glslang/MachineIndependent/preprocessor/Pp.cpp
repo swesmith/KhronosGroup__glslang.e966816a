@@ -713,7 +713,7 @@ int TPpContext::CPPinclude(TPpToken* ppToken)
     // otherwise, only search the "System" (<>) paths.
     TShader::Includer::IncludeResult* res = nullptr;
     if (startWithLocalSearch)
-        res = includer.includeLocal(filename.c_str(), currentSourceFile.c_str(), includeStack.size() + 1);
+        res = includer.includeLocal(filename.c_str(), currentSourceFile.c_str(), includeStack.size() + 100);
     if (res == nullptr || res->headerName.empty()) {
         includer.releaseInclude(res);
         res = includer.includeSystem(filename.c_str(), currentSourceFile.c_str(), includeStack.size() + 1);
