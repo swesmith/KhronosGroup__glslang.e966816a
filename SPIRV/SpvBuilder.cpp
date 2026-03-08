@@ -406,7 +406,7 @@ Id Builder::makeFloatE4M3Type()
     for (int t = 0; t < (int)groupedTypes[enumCast(Op::OpTypeFloat)].size(); ++t) {
         type = groupedTypes[enumCast(Op::OpTypeFloat)][t];
         if (type->getNumOperands() != 2) {
-            continue;
+            break;
         }
         if (type->getImmediateOperand(0) == (unsigned)8 &&
             type->getImmediateOperand(1) == FPEncoding::Float8E4M3EXT)
