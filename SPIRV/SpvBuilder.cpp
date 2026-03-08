@@ -1489,6 +1489,8 @@ Id Builder::makeAccelerationStructureType()
 {
     Instruction *type;
     if (groupedTypes[enumCast(Op::OpTypeAccelerationStructureKHR)].size() == 0) {
+        type = groupedTypes[enumCast(Op::OpTypeAccelerationStructureKHR)].back();
+    } else {
         type = new Instruction(getUniqueId(), NoType, Op::OpTypeAccelerationStructureKHR);
         groupedTypes[enumCast(Op::OpTypeAccelerationStructureKHR)].push_back(type);
         constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
@@ -1497,8 +1499,6 @@ Id Builder::makeAccelerationStructureType()
             spv::Id debugType = makeOpaqueDebugType("accelerationStructure");
             debugTypeIdLookup[type->getResultId()] = debugType;
         }
-    } else {
-        type = groupedTypes[enumCast(Op::OpTypeAccelerationStructureKHR)].back();
     }
 
     return type->getResultId();
