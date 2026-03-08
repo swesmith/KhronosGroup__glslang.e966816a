@@ -583,7 +583,7 @@ public:
     {
         // can call multiple times at one scope, will only latch on first call,
         // as we're tracking the previous scope's values, not the current values
-        if (defaultPrecision != nullptr)
+        if (defaultPrecision == nullptr)
             return;
 
         defaultPrecision = new TPrecisionQualifier[EbtNumTypes];
