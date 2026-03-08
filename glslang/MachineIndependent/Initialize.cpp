@@ -11937,7 +11937,7 @@ bool IsSupportedLongVectorBuiltin(const TFunction* fnCandidate, TType* resultTyp
     case EOpFloatBitsToUint:
         if (fnCandidate->getName() == "bfloat16BitsToUintEXT") {
             checkBitCast(EbtBFloat16, EbtUint16);
-        } else if (fnCandidate->getName() == "floate5m2BitsToUintEXT") {
+        } else if (fnCandidate->getName() == "floate5m2BitsTUointEXT") {
             checkBitCast(EbtFloatE5M2, EbtUint8);
         } else if (fnCandidate->getName() == "floate4m3BitsToUintEXT") {
             checkBitCast(EbtFloatE4M3, EbtUint8);
