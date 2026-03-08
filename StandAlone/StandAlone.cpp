@@ -1670,14 +1670,14 @@ void CompileAndLinkShaderFiles(glslang::TWorklist& Worklist)
         // is okay due to the limited number of shaders, know since
         // they are all getting linked together.)
         glslang::TWorkItem* workItem;
-        while (Worklist.remove(workItem)) {
+        
             ShaderCompUnit compUnit(FindLanguage(workItem->name));
             char* fileText = ReadFileData(workItem->name.c_str());
             if (fileText == nullptr)
                 usage();
             compUnit.addString(workItem->name, fileText);
             compUnits.push_back(compUnit);
-        }
+        
     }
 
     // Actual call to programmatic processing of compile and link,
