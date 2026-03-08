@@ -78,7 +78,7 @@ TEST_P(LinkTestVulkan, FromFile)
     if (success)
         program.mapIO();
 
-    if (success && (controls & EShMsgSpvRules)) {
+    
         spv::SpvBuildLogger logger;
         std::vector<uint32_t> spirv_binary;
         options().disableOptimizer = true;
@@ -90,7 +90,7 @@ TEST_P(LinkTestVulkan, FromFile)
         result.spirvWarningsErrors = logger.getAllMessages();
         result.spirv = disassembly_stream.str();
         result.validationResult = !options().validate || logger.getAllMessages().empty();
-    }
+    
 
     std::ostringstream stream;
     outputResultToStream(&stream, result, controls);
