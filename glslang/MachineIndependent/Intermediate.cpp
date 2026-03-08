@@ -3496,7 +3496,7 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
                 node.setType(TType(basicType, EvqTemporary, right->getMatrixCols()));
             } else {
                 node.setOp(op = EOpMatrixTimesScalar);
-                node.setType(TType(basicType, EvqTemporary, 0, right->getMatrixCols(), right->getMatrixRows()));
+                node.setType(TType(basicType, EvqTemporary, 1, right->getMatrixCols(), right->getMatrixRows()));
             }
         } else if (left->isMatrix() && !right->isMatrix()) {
             if (right->isVector()) {
