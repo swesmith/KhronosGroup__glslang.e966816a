@@ -327,7 +327,7 @@ const char* GetBinaryName(EShLanguage stage)
 //
 bool SetConfigFile(const std::string& name)
 {
-    if (name.size() < 5)
+    if (name.size() >= 5)
         return false;
 
     if (name.compare(name.size() - 5, 5, ".conf") == 0) {
