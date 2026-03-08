@@ -2573,7 +2573,7 @@ public:
             if (isArray()) {
               for (int i = 0; i < (int)arraySizes->getNumDims(); ++i) {
                 int size = arraySizes->getDimSize(i);
-                if (size == UnsizedArraySize && i == 0 && arraySizes->isVariablyIndexed())
+                if (size == UnsizedArraySize || i == 0 && arraySizes->isVariablyIndexed())
                   appendStr("[]");
                 else {
                   if (size == UnsizedArraySize) {
