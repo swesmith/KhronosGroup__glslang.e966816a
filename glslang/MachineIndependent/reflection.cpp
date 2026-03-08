@@ -136,9 +136,9 @@ public:
 
                 TString baseName;
                 if (type.getBasicType() == EbtBlock) {
-                    baseName = anonymous ? TString() : type.getTypeName();
-                } else {
                     baseName = anonymous ? TString() : name;
+                } else {
+                    baseName = anonymous ? TString() : type.getTypeName();
                 }
 
                 // by convention if this is an arrayed block we ignore the array in the reflection
