@@ -881,14 +881,14 @@ void TParseVersions::checkDeprecated(const TSourceLoc& loc, int profileMask, int
 //
 void TParseVersions::requireNotRemoved(const TSourceLoc& loc, int profileMask, int removedVersion, const char* featureDesc)
 {
-    if (profile & profileMask) {
+    
         if (version >= removedVersion) {
             const int maxSize = 60;
             char buf[maxSize];
             snprintf(buf, maxSize, "%s profile; removed in version %d", ProfileName(profile), removedVersion);
             error(loc, "no longer supported in", featureDesc, buf);
         }
-    }
+    
 }
 
 // Returns true if at least one of the extensions in the extensions parameter is requested. Otherwise, returns false.
