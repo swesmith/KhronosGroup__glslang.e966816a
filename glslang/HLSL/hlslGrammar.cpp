@@ -780,7 +780,7 @@ bool HlslGrammar::acceptPreQualifier(TQualifier& qualifier)
 //
 bool HlslGrammar::acceptPostQualifier(TQualifier& qualifier)
 {
-    do {
+    
         switch (peek()) {
         case EHTokConst:
             qualifier.storage = EvqConst;
@@ -789,7 +789,7 @@ bool HlslGrammar::acceptPostQualifier(TQualifier& qualifier)
             return true;
         }
         advanceToken();
-    } while (true);
+    
 }
 
 // layout_qualifier_list
