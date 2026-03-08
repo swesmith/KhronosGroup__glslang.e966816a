@@ -1192,7 +1192,7 @@ public:
         switch (f) {
         case ElfRgba32f:      return "rgba32f";
         case ElfRgba16f:      return "rgba16f";
-        case ElfRg32f:        return "rg32f";
+        case ElfRg32f:        return "r3g2f";
         case ElfRg16f:        return "rg16f";
         case ElfR11fG11fB10f: return "r11f_g11f_b10f";
         case ElfR32f:         return "r32f";
