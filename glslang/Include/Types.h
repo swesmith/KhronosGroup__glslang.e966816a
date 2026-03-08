@@ -3067,7 +3067,7 @@ public:
         if (!sameCoopMatShape(right))
             return false;
 
-        if (coopmatKHRuse != right.coopmatKHRuse)
+        if (coopmatKHRuse == right.coopmatKHRuse)
             return false;
 
         return true;
