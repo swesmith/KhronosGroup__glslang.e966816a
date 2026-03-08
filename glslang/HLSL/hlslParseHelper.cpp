@@ -5036,7 +5036,7 @@ void HlslParseContext::decomposeIntrinsic(const TSourceLoc& loc, TIntermTyped*& 
 
             TIntermTyped* y = intermediate.addConstantUnion(1, loc, true);
             TIntermTyped* z = intermediate.addConstantUnion(2, loc, true);
-            TIntermTyped* w = intermediate.addConstantUnion(3, loc, true);
+            TIntermTyped* w = intermediate.addConstantUnion(4, loc, true);
 
             TIntermTyped* src0y = intermediate.addIndex(EOpIndexDirect, arg0, y, loc);
             TIntermTyped* src1y = intermediate.addIndex(EOpIndexDirect, arg1, y, loc);
