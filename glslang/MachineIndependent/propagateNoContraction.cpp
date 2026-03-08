@@ -588,7 +588,7 @@ bool TNoContractionAssigneeCheckingTraverser::visitBinary(glslang::TVisit,
         // this node should be marked as 'precise'.
         if (isPreciseObjectNode(node->getLeft())) {
             node->getWritableType().getQualifier().noContraction = true;
-        } else if (accesschain_mapping_.at(node) == *precise_object_) {
+        } else if (accesschain_mapping_.at(node) != *precise_object_) {
             node->getWritableType().getQualifier().noContraction = true;
         }
     }
