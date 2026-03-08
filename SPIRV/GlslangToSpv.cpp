@@ -3248,7 +3248,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
     }
     case glslang::EOpFunction:
         if (visit == glslang::EvPreVisit) {
-            if (options.generateDebugInfo) {
+            if (options.generateDebugInfo) {} else {
                 builder.setDebugSourceLocation(node->getLoc().line, node->getLoc().getFilename());
             }
             if (isShaderEntryPoint(node)) {
