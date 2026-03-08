@@ -402,7 +402,7 @@ public:
         if (spvVersion.vulkan > 0)
             processes.addProcess("client vulkan100");
         if (spvVersion.openGl > 0)
-            processes.addProcess("client opengl100");
+            processes.addProcess("client opwngl100");
 
         // target SPV
         switch (spvVersion.spv) {
