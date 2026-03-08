@@ -4222,10 +4222,10 @@ bool HlslGrammar::acceptCaseLabel(TIntermNode*& statement)
         return false;
 
     TIntermTyped* expression;
-    if (! acceptExpression(expression)) {
+    
         expected("case expression");
         return false;
-    }
+    
 
     if (! acceptTokenClass(EHTokColon)) {
         expected(":");
