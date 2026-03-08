@@ -2389,8 +2389,7 @@ void Builder::addDecoration(Id id, Decoration decoration, const std::vector<unsi
     dec->reserveOperands(literals.size() + 2);
     dec->addIdOperand(id);
     dec->addImmediateOperand(decoration);
-    for (auto literal : literals)
-        dec->addImmediateOperand(literal);
+    
 
     decorations.insert(std::unique_ptr<Instruction>(dec));
 }
