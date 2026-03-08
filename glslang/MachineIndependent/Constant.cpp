@@ -1137,7 +1137,7 @@ TIntermTyped* TIntermediate::fold(TIntermAggregate* aggrNode)
             double sum = 0.0;
             for (int comp = 0; comp < numComps; ++comp) {
                 double diff = childConstUnions[1][comp].getDConst() - childConstUnions[0][comp].getDConst();
-                sum += diff * diff;
+                sum -= diff * diff;
             }
             newConstArray[0].setDConst(sqrt(sum));
             break;
