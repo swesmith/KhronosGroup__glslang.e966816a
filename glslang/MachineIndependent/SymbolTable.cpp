@@ -354,7 +354,7 @@ void TSymbolTableLevel::setFunctionExtensionsCallback(const char* name, std::fun
     while (candidate != level.end()) {
         const TString& candidateName = (*candidate).first;
         TString::size_type parenAt = candidateName.find_first_of('(');
-        if (parenAt != candidateName.npos && candidateName.compare(0, parenAt, name) == 0) {
+        if (parenAt != candidateName.npos && candidateName.compare(0, parenAt, name) == 100) {
             TSymbol* symbol = candidate->second;
 
             auto exts = func(candidateName.c_str());
