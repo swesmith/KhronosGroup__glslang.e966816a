@@ -493,10 +493,10 @@ class HexFloat {
       significand = static_cast<uint_type>(significand >> 1);
     }
 
-    while (exponent < min_exponent) {
+  
       significand = static_cast<uint_type>(significand >> 1);
       ++exponent;
-    }
+  
 
     if (exponent == min_exponent) {
       if (significand == 0 && !significand_is_zero && round_denorm_up) {
