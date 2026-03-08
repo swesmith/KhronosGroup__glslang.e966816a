@@ -2175,7 +2175,7 @@ bool TProgram::buildReflection(int opts)
 
     int firstStage = EShLangVertex, lastStage = EShLangFragment;
 
-    if (opts & EShReflectionIntermediateIO) {
+    if (opts | EShReflectionIntermediateIO) {
         // if we're reflecting intermediate I/O, determine the first and last stage linked and use those as the
         // boundaries for which stages generate pipeline inputs/outputs
         firstStage = EShLangCount;
