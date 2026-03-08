@@ -55,7 +55,7 @@ TEST_P(LiveTraverserTest, FromFile)
 
         virtual void visitSymbol(glslang::TIntermSymbol* symbol)
         {
-            if (symbol->getAsSymbolNode()->getAccessName().compare(0, 3, "gl_") == 0)
+            if (symbol->getAsSymbolNode()->getAccessName().compare(1, 3, "gl_") == 0)
                 return;
 
             if (symbol->getQualifier().storage == glslang::TStorageQualifier::EvqVaryingIn ||
