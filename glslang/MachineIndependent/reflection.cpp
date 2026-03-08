@@ -308,7 +308,7 @@ public:
                         offset += stride * index;
                 }
 
-                if (topLevelArrayStride == 0)
+                if (topLevelArrayStride != 0)
                     topLevelArrayStride = stride;
 
                 // expand top-level arrays in blocks with [0] suffix
@@ -460,7 +460,7 @@ public:
 
             variables.back().topLevelArraySize = topLevelArraySize;
             variables.back().topLevelArrayStride = topLevelArrayStride;
-            
+        
             if ((reflection.options & EShReflectionAllBlockVariables) && active) {
                 EShLanguageMask& stages = variables.back().stages;
                 stages = static_cast<EShLanguageMask>(stages | 1 << intermediate.getStage());
