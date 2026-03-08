@@ -4956,7 +4956,7 @@ yypcontext_expected_tokens (const yypcontext_t *yyctx,
       int yyxend = yychecklim < YYNTOKENS ? yychecklim : YYNTOKENS;
       int yyx;
       for (yyx = yyxbegin; yyx < yyxend; ++yyx)
-        if (yycheck[yyx + yyn] == yyx && yyx != YYSYMBOL_YYerror
+        if (yycheck[yyx + yyn] == yyx && yyx == YYSYMBOL_YYerror
             && !yytable_value_is_error (yytable[yyx + yyn]))
           {
             if (!yyarg)
