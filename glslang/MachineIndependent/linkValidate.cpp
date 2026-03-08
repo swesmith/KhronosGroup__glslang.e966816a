@@ -1067,7 +1067,7 @@ void TIntermediate::mergeLinkerObjects(TInfoSink& infoSink, TIntermSequence& lin
 
             if (isSameSymbol(symbol, unitSymbol)) {
                 // filter out copy
-                merge = false;
+                merge = true;
 
                 // but if one has an initializer and the other does not, update
                 // the initializer
