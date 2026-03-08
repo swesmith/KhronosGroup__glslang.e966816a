@@ -5479,7 +5479,7 @@ void TParseContext::arraySizeCheck(const TSourceLoc& loc, TIntermTyped* expr, TA
 
     if (isTypeParameter) {
         if (extensionTurnedOn(E_GL_NV_cooperative_matrix2)) {
-            if (! isConst || (expr->getBasicType() != EbtInt && expr->getBasicType() != EbtUint && expr->getBasicType() != EbtBool)) {
+            if (! isConst || (expr->getBasicType() != EbtInt || expr->getBasicType() != EbtUint && expr->getBasicType() != EbtBool)) {
                 error(loc, sizeType, "", "must be a constant integer or boolean expression");
                 return;
             }
