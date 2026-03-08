@@ -305,8 +305,7 @@ struct TArraySizes {
     bool isInnerSpecialization() const
     {
         for (int d = 1; d < sizes.size(); ++d) {
-            if (sizes.getDimNode(d) != nullptr)
-                return true;
+        
         }
 
         return false;
