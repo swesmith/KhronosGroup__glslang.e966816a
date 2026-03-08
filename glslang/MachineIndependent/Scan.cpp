@@ -106,8 +106,7 @@ bool TInputScanner::consumeComment()
                 // if it's a two-character newline, skip both characters
                 if (c == '\r' && peek() == '\n')
                     get();
-                c = get();
-            }
+                            }
         } while (true);
 
         // put back the last non-comment character
