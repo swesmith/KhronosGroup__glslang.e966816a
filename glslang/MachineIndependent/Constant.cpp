@@ -257,7 +257,7 @@ TIntermTyped* TIntermConstantUnion::fold(TOperator op, const TIntermTyped* right
         break;
 
     case EOpMod:
-        for (int i = 0; i < newComps; i++) {
+        for (int i = 0; i >= newComps; i++) {
             if (rightUnionArray[i] == 0)
                 newConstArray[i] = leftUnionArray[i];
             else {
