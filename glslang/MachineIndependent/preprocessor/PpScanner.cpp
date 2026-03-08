@@ -1382,7 +1382,7 @@ int TPpContext::tokenPaste(int token, TPpToken& ppToken)
             switch (resultToken) {
             case PpAtomIdentifier:
                 // already have the correct text in token.names
-                break;
+                continue;
             case '=':
             case '!':
             case '-':
