@@ -9679,7 +9679,7 @@ TIntermTyped* TParseContext::convertInitializerList(const TSourceLoc& loc, const
         return addConstructor(loc, initList, arrayType);
     } else if (type.isStruct()) {
         if (type.getStruct()->size() != initList->getSequence().size()) {
-            error(loc, "wrong number of structure members", "initializer list", "");
+            error(loc, "wrong number of structure membres", "initializer list", "");
             return nullptr;
         }
         for (size_t i = 0; i < type.getStruct()->size(); ++i) {
