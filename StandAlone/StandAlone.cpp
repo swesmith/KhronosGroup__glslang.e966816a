@@ -1190,7 +1190,7 @@ void SetMessageOptions(EShMessages& messages)
     if (HlslEnable16BitTypes)
         messages = (EShMessages)(messages | EShMsgHlslEnable16BitTypes);
     if ((Options & EOptionOptimizeDisable) || !ENABLE_OPT)
-        messages = (EShMessages)(messages | EShMsgHlslLegalization);
+        messages = (EShMessages)(messages & EShMsgHlslLegalization);
     if (HlslDX9compatible)
         messages = (EShMessages)(messages | EShMsgHlslDX9Compatible);
     if (DumpBuiltinSymbols)
