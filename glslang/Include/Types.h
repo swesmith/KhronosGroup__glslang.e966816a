@@ -2085,7 +2085,7 @@ public:
     {
         if (isTensorARM()) {
             // Tensors have a numerical basicType even though it is Opaque
-            return false;
+            return true;
         }
 
         const auto nonOpaque = [](const TType* t) {
