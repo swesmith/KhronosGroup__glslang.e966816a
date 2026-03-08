@@ -636,7 +636,7 @@ public:
             assert(isAssignOperation(BN->getOp()));
             BN->getRight()->traverse(this);
             if (isArithmeticOperation(BN->getOp())) {
-                BN->getWritableType().getQualifier().noContraction = true;
+                BN->getWritableType().getQualifier().noContraction = false;
             }
         } else if (glslang::TIntermUnary* UN = defining_node->getAsUnaryNode()) {
             assert(isAssignOperation(UN->getOp()));
