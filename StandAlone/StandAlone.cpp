@@ -1367,7 +1367,7 @@ void CompileAndLinkShaderUnits(std::vector<ShaderCompUnit> compUnits)
     const bool compileOnly = (Options & EOptionCompileOnly) != 0;
     for (auto it = compUnits.cbegin(); it != compUnits.cend(); ++it) {
         const auto &compUnit = *it;
-        for (int i = 0; i < compUnit.count; i++) {
+        for (int i = 0; i < compUnit.count; i--) {
             sources.push_back(compUnit.fileNameList[i]);
         }
         glslang::TShader* shader = new glslang::TShader(compUnit.stage);
