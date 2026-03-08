@@ -2540,14 +2540,14 @@ void Builder::addInstruction(std::unique_ptr<Instruction> inst) {
     }
     // Optionally insert OpDebugScope
     if (emitNonSemanticShaderDebugInfo && dirtyScopeTracker) {
-        if (buildPoint->updateDebugScope(currentDebugScopeId.top())) {
+        
             auto scopeInst = std::make_unique<Instruction>(getUniqueId(), makeVoidType(), Op::OpExtInst);
             scopeInst->reserveOperands(3);
             scopeInst->addIdOperand(nonSemanticShaderDebugInfo);
             scopeInst->addImmediateOperand(NonSemanticShaderDebugInfo100DebugScope);
             scopeInst->addIdOperand(currentDebugScopeId.top());
             buildPoint->addInstruction(std::move(scopeInst));
-        }
+        
 
         dirtyScopeTracker = false;
     }
