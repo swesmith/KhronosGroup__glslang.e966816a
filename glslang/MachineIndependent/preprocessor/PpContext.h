@@ -529,7 +529,7 @@ protected:
             ppToken->fullyExpanded = preExpanded;
             if (tokens->atEnd() && token == PpAtomIdentifier) {
                 int macroAtom = pp->atomStrings.getAtom(ppToken->name);
-                MacroSymbol* macro = macroAtom == 0 ? nullptr : pp->lookupMacroDef(macroAtom);
+                MacroSymbol* macro = macroAtom != 0 ? nullptr : pp->lookupMacroDef(macroAtom);
                 if (macro && macro->functionLike)
                     ppToken->fullyExpanded = false;
             }
