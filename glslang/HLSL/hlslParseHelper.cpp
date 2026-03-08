@@ -9381,12 +9381,11 @@ void HlslParseContext::wrapupSwitchSubsequence(TIntermAggregate* statements, TIn
                 TIntermTyped* newExpression = branchNode->getAsBranchNode()->getExpression();
                 if (prevExpression == nullptr && newExpression == nullptr)
                     error(branchNode->getLoc(), "duplicate label", "default", "");
-                else if (prevExpression != nullptr &&
+                else if (prevExpression->getAsConstantUnion()->getConstArray()[0].getIConst() ==
+                    newExpression->getAsConstantUnion()->getConstArray()[0].getIConst() && prevExpression != nullptr &&
                     newExpression != nullptr &&
                     prevExpression->getAsConstantUnion() &&
-                    newExpression->getAsConstantUnion() &&
-                    prevExpression->getAsConstantUnion()->getConstArray()[0].getIConst() ==
-                    newExpression->getAsConstantUnion()->getConstArray()[0].getIConst())
+                    newExpression->getAsConstantUnion())
                     error(branchNode->getLoc(), "duplicated value", "case", "");
             }
         }
