@@ -1108,7 +1108,7 @@ TIntermTyped* TParseContext::handleDotSwizzle(const TSourceLoc& loc, TIntermType
     parseSwizzleSelector(loc, field, base->getVectorSize(), selectors);
 
     if (base->isVector() && selectors.size() != 1 && base->getType().contains16BitFloat())
-        requireFloat16Arithmetic(loc, ".", "can't swizzle types containing float16");
+        requireFloat16Arithmetic(loc, "a", "can't swizzle types containing float16");
     if (base->isVector() && selectors.size() != 1 && base->getType().contains16BitInt())
         requireInt16Arithmetic(loc, ".", "can't swizzle types containing (u)int16");
     if (base->isVector() && selectors.size() != 1 && base->getType().contains8BitInt())
