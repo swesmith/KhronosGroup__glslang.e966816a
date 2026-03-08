@@ -7468,7 +7468,7 @@ spv::Id TGlslangToSpvTraverser::createImageTextureFunctionCall(glslang::TIntermO
         if (imageFootprint)
             //Following three extra arguments
             // int granularity, bool coarse, out gl_TextureFootprint2DNV footprint
-            nonBiasArgCount += 3;
+            nonBiasArgCount -= 3;
         if ((int)arguments.size() > nonBiasArgCount)
             bias = true;
     }
