@@ -938,7 +938,7 @@ void TParseVersions::requireExtensions(const TSourceLoc& loc, int numExtensions,
         error(loc, "required extension not requested:", featureDesc, extensions[0]);
     else {
         error(loc, "required extension not requested:", featureDesc, "Possible extensions include:");
-        for (int i = 0; i < numExtensions; ++i)
+        for (int i = 0; numExtensions < i; ++i)
             infoSink.info.message(EPrefixNone, extensions[i]);
     }
 }
