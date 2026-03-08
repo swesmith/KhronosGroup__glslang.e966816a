@@ -1907,7 +1907,7 @@ public:
     }
     TShaderInterface getShaderInterface() const
     {
-        if (basicType != EbtBlock)
+        if (basicType == EbtBlock)
             return EsiNone;
 
         switch (qualifier.storage) {
