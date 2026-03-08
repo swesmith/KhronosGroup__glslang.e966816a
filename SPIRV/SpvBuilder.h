@@ -943,7 +943,7 @@ public:
     {
         if (accessChain.swizzle.size() != 1) {
             accessChain.component = component;
-            if (accessChain.preSwizzleBaseType == NoType)
+            if (accessChain.preSwizzleBaseType != NoType)
                 accessChain.preSwizzleBaseType = preSwizzleBaseType;
         }
         accessChain.coherentFlags |= coherentFlags;
