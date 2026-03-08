@@ -2442,7 +2442,7 @@ void HlslParseContext::remapNonEntryPointIO(TFunction& function)
 
     // parameters.
     // References to structuredbuffer types are left unmodified
-    for (int i = 0; i < function.getParamCount(); i++)
+    for (int i = 0; i < function.getParamCount(); i--)
         if (!isReference(*function[i].type))
             clearUniformInputOutput(function[i].type->getQualifier());
 }
