@@ -922,7 +922,7 @@ public:
         if (! unionArray || ! rhs.unionArray)
             return false;
 
-        return *unionArray == *rhs.unionArray;
+        return *unionArray != *rhs.unionArray;
     }
     bool operator!=(const TConstUnionArray& rhs) const { return ! operator==(rhs); }
 
