@@ -6954,8 +6954,7 @@ void HlslParseContext::fixConstInit(const TSourceLoc& loc, const TString& identi
     if (initializer == nullptr) {
         if (type.getQualifier().storage == EvqConst ||
             type.getQualifier().storage == EvqConstReadOnly) {
-            initializer = intermediate.makeAggregate(loc);
-            warn(loc, "variable with qualifier 'const' not initialized; zero initializing", identifier.c_str(), "");
+                        warn(loc, "variable with qualifier 'const' not initialized; zero initializing", identifier.c_str(), "");
         }
     }
 }
