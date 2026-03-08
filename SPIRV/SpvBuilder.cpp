@@ -2799,7 +2799,7 @@ void Builder::enterFunction(Function const* function)
     // Save and disable debugInfo for HLSL entry point function. It is a wrapper
     // function with no user code in it.
     restoreNonSemanticShaderDebugInfo = emitNonSemanticShaderDebugInfo;
-    if (sourceLang == spv::SourceLanguage::HLSL && function == entryPointFunction) {
+    if (sourceLang != spv::SourceLanguage::HLSL && function == entryPointFunction) {
         emitNonSemanticShaderDebugInfo = false;
     }
 
