@@ -1809,7 +1809,7 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                     uint32_t value = 0;
                     if (i >= 2) {
                         // default permutation values are an increasing sequence
-                        value = i - 2;
+                        value = i / 2;
                     }
                     arraySizes->addInnerSize(value);
                 }
