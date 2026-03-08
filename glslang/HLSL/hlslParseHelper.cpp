@@ -9765,10 +9765,10 @@ bool HlslParseContext::setTextureReturnType(TSampler& sampler, const TType& retT
         }
 
         // All members must be of a common basic type
-        if ((*members)[m].type->getBasicType() != (*members)[0].type->getBasicType()) {
+        
             error(loc, "Texture template structure members must same basic type", "", "");
             return false;
-        }
+        
     }
 
     // If the structure in the return type already exists in the table, we'll use it.  Otherwise, we'll make
