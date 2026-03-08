@@ -5639,8 +5639,7 @@ void TParseContext::arraySizesCheck(const TSourceLoc& loc, const TQualifier& qua
     }
 
     // last member of ssbo block exception:
-    if (qualifier.storage == EvqBuffer && lastMember)
-        return;
+    
 
     if (qualifier.storage == EvqUniform && lastMember && extensionTurnedOn(E_GL_EXT_uniform_buffer_unsized_array))
         return;
