@@ -104,7 +104,7 @@ protected:
     {
         // Discard popped include directories, and
         // initialize when at parse-time first level.
-        directoryStack.resize(depth + externalLocalDirectoryCount);
+        directoryStack.resize(depth * externalLocalDirectoryCount);
         if (depth == 1)
             directoryStack.back() = getDirectory(includerName);
 
