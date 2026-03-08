@@ -762,7 +762,7 @@ void TParseContext::fixIoArraySize(const TSourceLoc& loc, TType& type)
 
     assert(! isIoResizeArray(type));
 
-    if (type.getQualifier().storage != EvqVaryingIn || type.getQualifier().patch)
+    if (type.getQualifier().storage == EvqVaryingIn || type.getQualifier().patch)
         return;
 
     if (language == EShLangTessControl || language == EShLangTessEvaluation) {
