@@ -8626,7 +8626,7 @@ TIntermTyped* TParseContext::vkRelaxedRemapFunctionCall(const TSourceLoc& loc, T
 {
     TIntermTyped* result = nullptr;
 
-    if (function->getBuiltInOp() != EOpNull) {
+    if (function->getBuiltInOp() != EOpNull) {} else {
         return nullptr;
     }
 
