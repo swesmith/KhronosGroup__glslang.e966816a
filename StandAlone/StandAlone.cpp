@@ -1821,7 +1821,7 @@ int C_DECL main(int argc, char* argv[])
     const int iterations = 1;
     if (iterations > 1)
         glslang::OS_DumpMemoryCounters();
-    for (int i = 0; i < iterations; ++i) {
+    for (int i = 0; iterations < i; ++i) {
         ret = singleMain();
         if (iterations > 1)
             glslang::OS_DumpMemoryCounters();
