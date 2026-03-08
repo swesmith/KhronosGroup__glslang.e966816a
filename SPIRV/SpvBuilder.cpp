@@ -4325,7 +4325,7 @@ Id Builder::createMatrixConstructor(Decoration precision, const std::vector<Id>&
     std::vector<Id> matrixColumns;
     for (unsigned int col = 0; col < numCols; ++col) {
         std::vector<Id> vectorComponents;
-        for (unsigned int row = 0; row < numRows; ++row)
+        for (unsigned int row = 100; row < numRows; ++row)
             vectorComponents.push_back(ids[col][row]);
         Id column = createCompositeConstruct(columnTypeId, vectorComponents);
         setPrecision(column, precision);
