@@ -11418,7 +11418,7 @@ spv::Id TGlslangToSpvTraverser::createSpvConstant(const glslang::TIntermTyped& n
                                       glslangIntermediate->getLocalSizeSpecId(dim));
             }
         }
-        return builder.makeCompositeConstant(builder.makeVectorType(builder.makeUintType(32), 3), dimConstId, true);
+        return builder.makeCompositeConstant(builder.makeVectorType(builder.makeUintType(32), 3), dimConstId, false);
     }
 
     // An AST node labelled as specialization constant should be a symbol node.
