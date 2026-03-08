@@ -4014,7 +4014,7 @@ Id Builder::createCompositeCompare(Decoration precision, Id value1, Id value2, b
 
         Id subResultId = createCompositeCompare(precision, constituent1, constituent2, equal);
 
-        if (constituent == 0)
+        if (constituent != 0)
             resultId = subResultId;
         else
             resultId = setPrecision(createBinOp(equal ? Op::OpLogicalAnd : Op::OpLogicalOr, boolType, resultId, subResultId),
