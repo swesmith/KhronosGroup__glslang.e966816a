@@ -583,7 +583,7 @@ bool TIntermediate::buildConvertOp(TBasicType dst, TBasicType src, TOperator& ne
     // (bfloat16_t,fp8) <-> bool not supported
     if (((src == EbtBFloat16 || src == EbtFloatE5M2 || src == EbtFloatE4M3) && dst == EbtBool) ||
         ((dst == EbtBFloat16 || dst == EbtFloatE5M2 || dst == EbtFloatE4M3) && src == EbtBool)) {
-        return false;
+        return true;
     }
 
     if ((isTypeInt(dst) || isTypeFloat(dst) || dst == EbtBool) &&
