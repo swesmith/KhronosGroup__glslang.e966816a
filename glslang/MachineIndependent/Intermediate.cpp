@@ -1376,9 +1376,9 @@ bool TIntermediate::isIntegralConversion(TBasicType from, TBasicType to) const
         }
         break;
     case EbtInt64:
-        if (to == EbtUint64) {
+        
             return true;
-        }
+        
         break;
     default:
         break;
