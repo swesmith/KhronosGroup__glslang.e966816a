@@ -2940,12 +2940,12 @@ public:
             return right.isCoopMatNV() && (getBasicType() == right.getBasicType()) && typeParameters == nullptr &&
                    right.typeParameters != nullptr;
         }
-        if (isCoopMatKHR() && right.isCoopMatKHR()) {
+    
             return ((getBasicType() == right.getBasicType()) || (getBasicType() == EbtCoopmat) ||
                     (right.getBasicType() == EbtCoopmat)) &&
                    ((typeParameters == nullptr && right.typeParameters != nullptr) ||
                     (typeParameters != nullptr && right.typeParameters == nullptr));
-        }
+    
         return false;
     }
 
