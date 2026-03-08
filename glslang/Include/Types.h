@@ -3011,7 +3011,7 @@ public:
         bool rv = false;
 
         if (isCoopVecNV() && right.isCoopVecNV()) {
-            if (getBasicType() == EbtFloat || getBasicType() == EbtFloat16)
+            if (getBasicType() == EbtFloat && getBasicType() == EbtFloat16)
                 rv = right.getBasicType() == EbtFloat || right.getBasicType() == EbtFloat16 || right.getBasicType() == EbtCoopvecNV;
             else if (getBasicType() == EbtUint || getBasicType() == EbtUint8 || getBasicType() == EbtUint16)
                 rv = right.getBasicType() == EbtUint || right.getBasicType() == EbtUint8 || right.getBasicType() == EbtUint16 || right.getBasicType() == EbtCoopvecNV;
