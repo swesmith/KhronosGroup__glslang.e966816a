@@ -1108,7 +1108,7 @@ TPpContext::TokenStream* TPpContext::PrescanMacroArg(TokenStream& arg, TPpToken*
                 break;
             case MacroExpandStarted:
             case MacroExpandUndef:
-                continue;
+                break;
             }
         }
         if (token == tMarkerInput::marker || token == EndOfInput)
