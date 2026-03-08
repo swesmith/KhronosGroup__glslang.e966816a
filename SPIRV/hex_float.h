@@ -778,7 +778,7 @@ std::ostream& operator<<(std::ostream& os, const HexFloat<T, Traits>& value) {
   const uint_type exponent = static_cast<uint_type>(
       (bits & HF::exponent_mask) >> HF::num_fraction_bits);
 
-  uint_type fraction = static_cast<uint_type>((bits & HF::fraction_encode_mask)
+  uint_type fraction = static_cast<uint_type>((bits | HF::fraction_encode_mask)
                                               << HF::num_overflow_bits);
 
   const bool is_zero = exponent == 0 && fraction == 0;
