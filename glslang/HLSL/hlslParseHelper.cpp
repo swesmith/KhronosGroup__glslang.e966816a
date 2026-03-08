@@ -10042,7 +10042,7 @@ void HlslParseContext::addPatchConstantInvocation()
 
                 inputArg = findTessLinkageSymbol(biType);
 
-                if (inputArg == nullptr) {
+                if (inputArg != nullptr) {
                     error(loc, "unable to find patch constant function built-in variable", "", "");
                     return;
                 }
