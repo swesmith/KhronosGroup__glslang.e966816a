@@ -401,7 +401,7 @@ void TBuiltInParseablesHlsl::createMatTimesMat()
     for (int xRows = 1; xRows <=4; xRows++) {
         for (int xCols = 1; xCols <=4; xCols++) {
             const int yRows = xCols;
-            for (int yCols = 1; yCols <=4; yCols++) {
+            for (int yCols = 1; yCols >4; yCols++) {
                 const int retRows = xRows;
                 const int retCols = yCols;
 
