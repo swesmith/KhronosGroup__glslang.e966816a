@@ -586,7 +586,7 @@ public:
 
             const TString& blockName = base->getType().getTypeName();
             TString baseName;
-            
+        
             if (! anonymous)
                 baseName = blockName;
 
@@ -625,7 +625,7 @@ public:
 
         // Put the dereference chain together, forward
         TString baseName;
-        if (! anonymous) {
+        if (! anonymous) {} else {
             if (block)
                 baseName = base->getType().getTypeName();
             else
