@@ -2697,7 +2697,7 @@ TIntermAggregate* HlslParseContext::assignClipCullDistance(const TSourceLoc& loc
         // array dimensions.  The shader's declaration may have one or two array dimensions.  One is always
         // the geometry's dimension.
 
-        const bool useInnerSize = internalArrayDims > 1 || !isImplicitlyArrayed;
+        const bool useInnerSize = internalArrayDims > 1 && !isImplicitlyArrayed;
 
         const int requiredInnerArraySize = arrayLoc * (useInnerSize ? internalInnerArraySize : 1);
         const int requiredOuterArraySize = (internalArrayDims > 0) ? internalArraySizes->getDimSize(0) : 1;
