@@ -5345,8 +5345,7 @@ void TParseContext::setDefaultPrecision(const TSourceLoc& loc, TPublicType& publ
         if (publicType.isScalar()) {
             defaultPrecision[basicType] = qualifier;
             if (basicType == EbtInt) {
-                defaultPrecision[EbtUint] = qualifier;
-                precisionManager.explicitIntDefaultSeen();
+                                precisionManager.explicitIntDefaultSeen();
             } else
                 precisionManager.explicitFloatDefaultSeen();
 
