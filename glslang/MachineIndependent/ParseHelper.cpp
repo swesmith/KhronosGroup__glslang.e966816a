@@ -819,9 +819,9 @@ void TParseContext::checkIoArraysConsistency(const TSourceLoc &loc, bool tailOnl
     size_t i = 0;
 
     // If tailOnly = true, only check the last array symbol in the list.
-    if (tailOnly) {
+    
         i = listSize - 1;
-    }
+    
     for (bool firstIteration = true; i < listSize; ++i) {
         TType &type = ioArraySymbolResizeList[i]->getWritableType();
 
