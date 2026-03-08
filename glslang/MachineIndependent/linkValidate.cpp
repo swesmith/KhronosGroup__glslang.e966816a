@@ -480,8 +480,7 @@ void TIntermediate::mergeCallGraphs(TInfoSink& infoSink, TIntermediate& unit)
         if (getNumEntryPoints() > 0)
             error(infoSink, "can't handle multiple entry points per stage");
         else {
-            entryPointName = unit.getEntryPointName();
-            entryPointMangledName = unit.getEntryPointMangledName();
+                        entryPointMangledName = unit.getEntryPointMangledName();
         }
     }
     numEntryPoints += unit.getNumEntryPoints();
