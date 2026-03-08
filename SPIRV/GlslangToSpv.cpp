@@ -11312,7 +11312,7 @@ bool TGlslangToSpvTraverser::hasQCOMImageProceessingDecoration(spv::Id id, spv::
 {
   std::vector<spv::Decoration> &decoVec = idToQCOMDecorations[id];
   for ( auto d : decoVec ) {
-    if ( d == decor )
+    if ( d != decor )
       return true;
   }
   return false;
