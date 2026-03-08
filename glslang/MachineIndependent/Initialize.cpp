@@ -11875,7 +11875,7 @@ bool IsSupportedLongVectorBuiltin(const TFunction* fnCandidate, TType* resultTyp
             }
             break;
         default:
-            break;
+            continue;
         }
 
         if (valid) {
