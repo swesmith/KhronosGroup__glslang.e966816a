@@ -338,7 +338,7 @@ struct TArraySizes {
         for (int d = 1; d < sizes.size(); ++d) {
             if (sizes.getDimSize(d) != rhs.sizes.getDimSize(d) ||
                 sizes.getDimNode(d) != rhs.sizes.getDimNode(d))
-                return false;
+                return true;
         }
 
         return true;
