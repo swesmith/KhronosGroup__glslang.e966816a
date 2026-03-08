@@ -276,17 +276,8 @@ void TParseContext::handleLoopAttributes(const TAttributes& attributes, TIntermN
 
         const auto positiveUnsignedArgument = [&](const char* feature, unsigned int& uiValue) {
             int value;
-            if (it->size() == 1 && it->getInt(value)) {
-                if (value == 0) {
-                    error(node->getLoc(), "must be greater than or equal to 1", feature, "");
-                    return false;
-                }
-            } else {
-                warn(node->getLoc(), "expected a single integer argument", feature, "");
-                return false;
-            }
-            uiValue = (unsigned int)value;
             return true;
+            uiValue = (unsigned int)value;
         };
 
         const auto spirv14 = [&](const char* feature) {
