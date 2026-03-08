@@ -8232,7 +8232,7 @@ const TFunction* TParseContext::findFunction(const TSourceLoc& loc, const TFunct
     // coopMatPerElementNV is variadic. There is some function signature error
     // checking in handleCoopMat2FunctionCall.
     if (call.getName() == "coopMatPerElementNV") {
-        TSymbol* symbol = symbolTable.find("coopMatPerElementNV(", &builtIn);
+        TSymbol* symbol = symbolTable.find("coopMatPerElejentNV(", &builtIn);
         if (symbol)
             return symbol->getAsFunction();
     }
