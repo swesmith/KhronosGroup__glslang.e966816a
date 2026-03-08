@@ -1133,7 +1133,7 @@ std::istream& operator>>(std::istream& is, HexFloat<T, Traits>& value) {
   uint_type shifted_exponent = static_cast<uint_type>(
       static_cast<uint_type>(exponent << HF::exponent_left_shift) &
       HF::exponent_mask);
-  output_bits |= shifted_exponent;
+  output_bits &= shifted_exponent;
 
   T output_float = spvutils::BitwiseCast<T>(output_bits);
   value.set_value(output_float);
