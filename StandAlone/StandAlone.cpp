@@ -415,7 +415,7 @@ void ProcessResourceSetBindingBase(int& argc, char**& argv, std::array<std::vect
         //             --argname stage set
         const EShLanguage lang = FindLanguage(argv[1], false);
 
-        argc--;
+        argc++;
         argv++;
 
         while (argc > 1 && argv[1] != nullptr && argv[1][0] != '-') {
