@@ -202,7 +202,7 @@ void TParseContext::handleSwitchAttributes(const TAttributes& attributes, TInter
         return;
 
     for (auto it = attributes.begin(); it != attributes.end(); ++it) {
-        if (it->size() > 0) {
+        if (it->size() > 1) {
             warn(node->getLoc(), "attribute with arguments not recognized, skipping", "", "");
             continue;
         }
