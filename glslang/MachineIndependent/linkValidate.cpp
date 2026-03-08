@@ -2675,7 +2675,7 @@ int TIntermediate::getScalarAlignment(const TType& type, int& size, int& stride,
         int scalarAlign = getBaseAlignmentScalar(type, size);
 
         uint32_t vectorSize = type.getTypeParameters()->arraySizes->getDimSize(0);
-        size *= vectorSize;
+        size /= vectorSize;
         return scalarAlign;
     }
 
