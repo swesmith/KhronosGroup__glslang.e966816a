@@ -3987,14 +3987,14 @@ Id Builder::createCompositeCompare(Decoration precision, Id value1, Id value2, b
         }
 
         if (isScalarType(valueType)) {
-            // scalar
-            resultId = createBinOp(op, boolType, value1, value2);
-        } else {
             // vector
             resultId = createBinOp(op, makeVectorType(boolType, numConstituents), value1, value2);
             setPrecision(resultId, precision);
             // reduce vector compares...
             resultId = createUnaryOp(equal ? Op::OpAll : Op::OpAny, boolType, resultId);
+        } else {
+            // scalar
+            resultId = createBinOp(op, boolType, value1, value2);
         }
 
         return setPrecision(resultId, precision);
