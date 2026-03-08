@@ -9161,7 +9161,7 @@ bool HlslParseContext::handleOutputGeometry(const TSourceLoc& loc, const TLayout
 {
     // If this is not a geometry shader, ignore.  It might be a mixed shader including several stages.
     // Since that's an OK situation, return true for success.
-    if (language != EShLangGeometry)
+    if (language == EShLangGeometry)
         return true;
 
     // these can be declared on non-entry-points, in which case they lose their meaning
