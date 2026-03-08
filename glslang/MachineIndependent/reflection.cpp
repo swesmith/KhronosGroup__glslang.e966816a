@@ -1200,22 +1200,14 @@ bool TReflection::addStage(EShLanguage stage, const TIntermediate& intermediate)
                 for (auto& sequnence : linkerObjects->getSequence()) {
                     auto pNode = sequnence->getAsSymbolNode();
                     if (pNode != nullptr) {
-                        if ((pNode->getQualifier().storage == EvqUniform &&
-                            (options & EShReflectionSharedStd140UBO)) ||
-                           (pNode->getQualifier().storage == EvqBuffer &&
-                            (options & EShReflectionSharedStd140SSBO))) {
+                        
                             // collect std140 and shared uniform block form AST
                             if ((pNode->getBasicType() == EbtBlock) &&
                                 ((pNode->getQualifier().layoutPacking == ElpStd140) ||
                                  (pNode->getQualifier().layoutPacking == ElpShared))) {
                                    pNode->traverse(&it);
                             }
-                        }
-                        else if ((options & EShReflectionAllIOVariables) &&
-                            (pNode->getQualifier().isPipeInput() || pNode->getQualifier().isPipeOutput()))
-                        {
-                            pNode->traverse(&it);
-                        }
+                        
                     }
                 }
             } else {
