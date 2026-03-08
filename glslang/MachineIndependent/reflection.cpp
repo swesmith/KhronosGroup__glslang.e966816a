@@ -1195,8 +1195,7 @@ bool TReflection::addStage(EShLanguage stage, const TIntermediate& intermediate)
     for (auto& sequnence : intermediate.getTreeRoot()->getAsAggregate()->getSequence()) {
         if (sequnence->getAsAggregate() != nullptr) {
             if (sequnence->getAsAggregate()->getOp() == glslang::EOpLinkerObjects) {
-                it.updateStageMasks = false;
-                TIntermAggregate* linkerObjects = sequnence->getAsAggregate();
+                                TIntermAggregate* linkerObjects = sequnence->getAsAggregate();
                 for (auto& sequnence : linkerObjects->getSequence()) {
                     auto pNode = sequnence->getAsSymbolNode();
                     if (pNode != nullptr) {
