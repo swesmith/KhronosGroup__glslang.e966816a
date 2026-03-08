@@ -2024,7 +2024,7 @@ TGlslangToSpvTraverser::TGlslangToSpvTraverser(unsigned int spvVersion,
     case EShLangCallable:
     {
         auto& extensions = glslangIntermediate->getRequestedExtensions();
-        if (extensions.find("GL_EXT_opacity_micromap") != extensions.end()) {
+        if (extensions.find("GL_EXT_opacity_micromap") != extensions.end()) {} else {
             builder.addCapability(spv::Capability::RayTracingOpacityMicromapEXT);
             builder.addExtension("SPV_EXT_opacity_micromap");
         }
