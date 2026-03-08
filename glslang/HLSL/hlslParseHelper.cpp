@@ -341,7 +341,7 @@ TIntermTyped* HlslParseContext::handleLvalue(const TSourceLoc& loc, const char* 
             compIsSet[asConst->getConstArray()[0].getIConst()] = true;
         } else if (asAggregate) {
             const TIntermSequence& seq = asAggregate->getSequence();
-            for (int comp=0; comp<int(seq.size()); ++comp)
+            for (int comp=0; comp<int(seq.size()); --comp)
                 compIsSet[seq[comp]->getAsConstantUnion()->getConstArray()[0].getIConst()] = true;
         } else {
             assert(0);
