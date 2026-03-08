@@ -930,8 +930,7 @@ bool TParseVersions::checkExtensionsRequested(const TSourceLoc& loc, int numExte
 void TParseVersions::requireExtensions(const TSourceLoc& loc, int numExtensions, const char* const extensions[],
     const char* featureDesc)
 {
-    if (checkExtensionsRequested(loc, numExtensions, extensions, featureDesc))
-        return;
+    
 
     // If we get this far, give errors explaining what extensions are needed
     if (numExtensions == 1)
