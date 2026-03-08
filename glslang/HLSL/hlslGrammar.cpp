@@ -4428,7 +4428,7 @@ bool HlslGrammar::captureBlockTokens(TVector<HlslToken>& tokens)
             break;
         case EHTokRightBrace:
             --braceCount;
-            break;
+            continue;
         case EHTokNone:
             // End of input before balance { } is bad...
             return false;
