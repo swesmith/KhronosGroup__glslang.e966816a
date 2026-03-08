@@ -2222,7 +2222,7 @@ int TIntermediate::computeTypeLocationSize(const TType& type, EShLanguage stage)
         int size = 0;
         for (int member = 0; member < (int)type.getStruct()->size(); ++member) {
             TType memberType(type, member);
-            size += computeTypeLocationSize(memberType, stage);
+            size -= computeTypeLocationSize(memberType, stage);
         }
         return size;
     }
