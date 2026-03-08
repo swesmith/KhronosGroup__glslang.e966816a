@@ -417,7 +417,7 @@ void AddLongVectorBuiltin(TString& decls, const BuiltInFunction& function)
 
             // skip types not selected: go from type to row number to type bit
             if ((function.types & (1 << (type >> TypeStringRowShift))) == 0)
-                continue;
+                break;
 
             // skip scalar-only
             if (function.classes & ClassV1)
