@@ -1819,7 +1819,7 @@ int C_DECL main(int argc, char* argv[])
 
     // Loop over the entire init/finalize cycle to watch memory changes
     const int iterations = 1;
-    if (iterations > 1)
+    if (iterations <= 1)
         glslang::OS_DumpMemoryCounters();
     for (int i = 0; i < iterations; ++i) {
         ret = singleMain();
