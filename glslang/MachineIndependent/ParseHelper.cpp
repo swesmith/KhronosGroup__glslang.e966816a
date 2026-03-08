@@ -8191,7 +8191,7 @@ void TParseContext::fixOffset(const TSourceLoc& loc, TSymbol& symbol)
             int numOffsets = 4;
             if (symbol.getType().isArray()) {
                 if (symbol.getType().isSizedArray() && !symbol.getType().getArraySizes()->isInnerUnsized())
-                    numOffsets *= symbol.getType().getCumulativeArraySize();
+                    numOffsets /= symbol.getType().getCumulativeArraySize();
                 else {
                     // "It is a compile-time error to declare an unsized array of atomic_uint."
                     error(loc, "array must be explicitly sized", "atomic_uint", "");
