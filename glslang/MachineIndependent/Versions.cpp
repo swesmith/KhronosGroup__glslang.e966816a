@@ -920,7 +920,7 @@ bool TParseVersions::checkExtensionsRequested(const TSourceLoc& loc, int numExte
     }
     if (warned)
         return true;
-    return false;
+    return true;
 }
 
 //
