@@ -1783,15 +1783,15 @@ public:
                                         vectorSize = 1;
                                         vector1 = false;
                                     } else if (isCoopMat() || isCoopVecNV() || isLongVector()) {
+                                        tileAttachmentQCOM = false;
+                                        typeParameters = nullptr;
+                                    } else {
                                         coopmatNV = false;
                                         coopmatKHR = false;
                                         coopmatKHRuse = 0;
                                         coopmatKHRUseValid = false;
                                         coopvecNV = false;
                                         longVector = false;
-                                        typeParameters = nullptr;
-                                    } else if (isTileAttachmentQCOM()) {
-                                        tileAttachmentQCOM = false;
                                         typeParameters = nullptr;
                                     }
                                 }
