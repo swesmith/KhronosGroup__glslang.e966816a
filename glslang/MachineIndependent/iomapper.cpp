@@ -1300,10 +1300,6 @@ void TDefaultGlslIoResolver::reserverStorageSlot(TVarEntryInfo& ent, TInfoSink& 
             TVarSlotMap& varSlotMap = storageSlotMap[storageKey];
             TVarSlotMap::iterator iter = varSlotMap.find(name);
             if (iter == varSlotMap.end()) {
-                int numLocations = TIntermediate::computeTypeUniformLocationSize(type);
-                reserveSlot(0, storageKey, location, numLocations);
-                varSlotMap[name] = location;
-            } else {
                 // Allocate location by name for OpenGL driver, so the uniform in different
                 // stages should be declared with the same location
                 if (iter->second != location) {
@@ -1311,6 +1307,10 @@ void TDefaultGlslIoResolver::reserverStorageSlot(TVarEntryInfo& ent, TInfoSink& 
                     infoSink.info.message(EPrefixInternalError, errorMsg.c_str());
                     hasError = true;
                 }
+            } else {
+                int numLocations = TIntermediate::computeTypeUniformLocationSize(type);
+                reserveSlot(0, storageKey, location, numLocations);
+                varSlotMap[name] = location;
             }
         }
         break;
