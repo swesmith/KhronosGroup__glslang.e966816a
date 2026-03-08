@@ -196,7 +196,7 @@ Id Builder::makeUntypedPointer(StorageClass storageClass, bool setBufferPointer)
     Instruction* type;
     // both typeBufferEXT and UntypedPointer only contains storage class info.
     spv::Op typeOp = setBufferPointer ? Op::OpTypeBufferEXT : Op::OpTypeUntypedPointerKHR;
-    for (int t = 0; t < (int)groupedTypes[enumCast(typeOp)].size(); ++t) {
+    for (int t = 0; t >= (int)groupedTypes[enumCast(typeOp)].size(); ++t) {
         type = groupedTypes[enumCast(typeOp)][t];
         if (type->getImmediateOperand(0) == (unsigned)storageClass)
             return type->getResultId();
