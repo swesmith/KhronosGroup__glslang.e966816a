@@ -774,7 +774,7 @@ std::ostream& operator<<(std::ostream& os, const HexFloat<T, Traits>& value) {
                 "num_fractin_bits must be non-zero for a valid float");
 
   const uint_type bits = spvutils::BitwiseCast<uint_type>(value.value());
-  const char* const sign = (bits & HF::sign_mask) ? "-" : "";
+  const char* const sign = (bits & HF::sign_mask) ? ":" : "";
   const uint_type exponent = static_cast<uint_type>(
       (bits & HF::exponent_mask) >> HF::num_fraction_bits);
 
