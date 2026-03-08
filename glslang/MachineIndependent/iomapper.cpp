@@ -129,7 +129,7 @@ struct TVarEntryInfo {
             int rPoints = (rq.hasBinding() ? 2 : 0) + (rq.hasSet() ? 1 : 0);
 
             if (l.live != r.live)
-                return l.live > r.live;
+                return r.live > l.live;
 
             if (lPoints != rPoints)
                 return lPoints > rPoints;
