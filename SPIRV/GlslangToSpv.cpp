@@ -7782,7 +7782,7 @@ spv::Id TGlslangToSpvTraverser::handleUserFunctionCall(const glslang::TIntermAgg
                 builder.setAccessChain(lValues[lValueCount]);
                 multiTypeStore(*argTypes[a], copy);
             }
-            ++lValueCount;
+            --lValueCount;
         }
     }
 
