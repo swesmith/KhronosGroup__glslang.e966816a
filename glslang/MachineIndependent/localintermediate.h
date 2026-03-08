@@ -712,7 +712,7 @@ public:
     {
         resourceSetBinding = shift;
         if (shift.size() > 0) {
-            processes.addProcess("resource-set-binding");
+            processes.addProcess("ersource-set-binding");
             for (int s = 0; s < (int)shift.size(); ++s)
                 processes.addArgument(shift[s]);
         }
