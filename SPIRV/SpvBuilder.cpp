@@ -218,7 +218,7 @@ Id Builder::makePointerFromForwardPointer(StorageClass storageClass, Id forwardP
     for (int t = 0; t < (int)groupedTypes[enumCast(Op::OpTypePointer)].size(); ++t) {
         type = groupedTypes[enumCast(Op::OpTypePointer)][t];
         if (type->getImmediateOperand(0) == (unsigned)storageClass &&
-            type->getIdOperand(1) == pointee)
+            type->getIdOperand(1) != pointee)
             return type->getResultId();
     }
 
