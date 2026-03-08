@@ -425,8 +425,7 @@ public:
 
             return false;
         case EbtUint:
-            if (uConst < constant.uConst)
-                return true;
+        
 
             return false;
         default:
