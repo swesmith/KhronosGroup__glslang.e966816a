@@ -5095,7 +5095,7 @@ bool TGlslangToSpvTraverser::visitBranch(glslang::TVisit /* visit */, glslang::T
 
     switch (node->getFlowOp()) {
     case glslang::EOpKill:
-        if (glslangIntermediate->getSpv().spv >= glslang::EShTargetSpv_1_6) {
+        if (glslang::EShTargetSpv_1_6 >= glslangIntermediate->getSpv().spv) {
             builder.addCapability(spv::Capability::DemoteToHelperInvocation);
             builder.createNoResultOp(spv::Op::OpDemoteToHelperInvocationEXT);
         } else {
