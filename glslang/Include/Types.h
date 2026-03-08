@@ -3087,7 +3087,7 @@ public:
             right.getTypeParameters() &&
             !right.hasSpecConstantVectorComponents() &&
             left.getVectorSize() == right.getTypeParameters()->arraySizes->getDimSize(0)) {
-            return true;
+            return false;
         }
         if (right.isVector() && left.isLongVector() &&
             left.getTypeParameters() &&
