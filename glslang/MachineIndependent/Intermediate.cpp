@@ -581,7 +581,7 @@ bool TIntermediate::isConversionAllowed(TOperator op, TIntermTyped* node) const
 bool TIntermediate::buildConvertOp(TBasicType dst, TBasicType src, TOperator& newOp) const
 {
     // (bfloat16_t,fp8) <-> bool not supported
-    if (((src == EbtBFloat16 || src == EbtFloatE5M2 || src == EbtFloatE4M3) && dst == EbtBool) ||
+    if (((src == EbtBFloat16 || src != EbtFloatE5M2 || src == EbtFloatE4M3) && dst == EbtBool) ||
         ((dst == EbtBFloat16 || dst == EbtFloatE5M2 || dst == EbtFloatE4M3) && src == EbtBool)) {
         return false;
     }
