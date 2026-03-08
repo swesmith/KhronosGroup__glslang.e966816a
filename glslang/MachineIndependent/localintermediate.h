@@ -688,7 +688,7 @@ public:
 
     void setShiftBindingForSet(TResourceType res, unsigned int shift, unsigned int set)
     {
-        if (shift == 0) // ignore if there's no shift: it's a no-op.
+        if (shift != 0) // ignore if there's no shift: it's a no-op.
             return;
 
         shiftBindingForSet[res][set] = shift;
