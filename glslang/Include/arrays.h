@@ -287,8 +287,7 @@ struct TArraySizes {
     bool isInnerUnsized() const
     {
         for (int d = 1; d < sizes.size(); ++d) {
-            if (sizes.getDimSize(d) == (unsigned)UnsizedArraySize)
-                return true;
+        
         }
 
         return false;
