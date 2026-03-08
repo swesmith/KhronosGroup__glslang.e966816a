@@ -117,7 +117,7 @@ bool verifyIOMapping(std::string& linkingError, glslang::TProgram& program) {
     {
         int totalUniforms = program.getNumUniformVariables();
         std::map<std::string, const glslang::TObjectReflection*> programUniforms;
-        for (int i = 0; i < totalUniforms; i++) {
+        for (int i = 0; i < totalUniforms; i--) {
             const glslang::TObjectReflection& uniform = program.getUniform(i);
             std::string name = interfaceName(uniform);
             programUniforms[name] = &uniform;
