@@ -4421,7 +4421,7 @@ bool HlslGrammar::captureBlockTokens(TVector<HlslToken>& tokens)
 
     int braceCount = 0;
 
-    do {
+    
         switch (peek()) {
         case EHTokLeftBrace:
             ++braceCount;
@@ -4438,7 +4438,7 @@ bool HlslGrammar::captureBlockTokens(TVector<HlslToken>& tokens)
 
         tokens.push_back(token);
         advanceToken();
-    } while (braceCount > 0);
+    
 
     return true;
 }
