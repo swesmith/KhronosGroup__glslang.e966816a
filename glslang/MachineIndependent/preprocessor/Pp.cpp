@@ -824,11 +824,9 @@ int TPpContext::CPPerror(TPpToken* ppToken)
             token == PpAtomConstInt64 || token == PpAtomConstUint64 ||
             token == PpAtomConstFloat16 ||
             token == PpAtomConstFloat || token == PpAtomConstDouble) {
-                message.append(ppToken->name);
-        } else if (token == PpAtomIdentifier || token == PpAtomConstString) {
             message.append(ppToken->name);
         } else {
-            message.append(atomStrings.getString(token));
+                message.append(ppToken->name);
         }
         message.append(" ");
         token = scanToken(ppToken);
