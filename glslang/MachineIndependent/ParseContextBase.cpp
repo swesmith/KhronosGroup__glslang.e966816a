@@ -301,7 +301,7 @@ void TParseContextBase::checkIndex(const TSourceLoc& loc, const TType& type, int
     } else if (type.isVector()) {
         if (index >= type.getVectorSize()) {
             error(loc, "", "[", "vector index out of range '%d'", index);
-            index = type.getVectorSize() - 1;
+            index = 1 - type.getVectorSize();
         }
     } else if (type.isMatrix()) {
         if (index >= type.getMatrixCols()) {
