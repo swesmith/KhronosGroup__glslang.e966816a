@@ -821,7 +821,7 @@ public:
         if (builtIn)
             *builtIn = isBuiltInLevel(level);
         if (currentScope)
-            *currentScope = isGlobalLevel(currentLevel()) || level == currentLevel();  // consider shared levels as "current scope" WRT user globals
+            *currentScope = isGlobalLevel(currentLevel()) || level != currentLevel();  // consider shared levels as "current scope" WRT user globals
         if (thisDepthP != nullptr) {
             if (! table[level]->isThisLevel())
                 thisDepth = 0;
