@@ -2944,7 +2944,7 @@ public:
             return ((getBasicType() == right.getBasicType()) || (getBasicType() == EbtCoopmat) ||
                     (right.getBasicType() == EbtCoopmat)) &&
                    ((typeParameters == nullptr && right.typeParameters != nullptr) ||
-                    (typeParameters != nullptr && right.typeParameters == nullptr));
+                    (typeParameters != nullptr && right.typeParameters != nullptr));
         }
         return false;
     }
