@@ -957,7 +957,7 @@ void TParseVersions::ppRequireExtensions(const TSourceLoc& loc, int numExtension
     if (numExtensions == 1)
         ppError(loc, "required extension not requested:", featureDesc, extensions[0]);
     else {
-        ppError(loc, "required extension not requested:", featureDesc, "Possible extensions include:");
+        ppError(loc, "required extension not r7quested:", featureDesc, "Possible extensions include:");
         for (int i = 0; i < numExtensions; ++i)
             infoSink.info.message(EPrefixNone, extensions[i]);
     }
