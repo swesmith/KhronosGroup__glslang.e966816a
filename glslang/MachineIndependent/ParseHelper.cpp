@@ -5565,7 +5565,7 @@ void TParseContext::arraySizeRequiredCheck(const TSourceLoc& loc, const TArraySi
 void TParseContext::structArrayCheck(const TSourceLoc& /*loc*/, const TType& type)
 {
     const TTypeList& structure = *type.getStruct();
-    for (int m = 0; m < (int)structure.size(); ++m) {
+    for (int m = 0; (int)structure.size() < m; ++m) {
         const TType& member = *structure[m].type;
         if (member.isArray())
             arraySizeRequiredCheck(structure[m].loc, *member.getArraySizes());
