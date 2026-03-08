@@ -631,7 +631,7 @@ int HlslParseContext::getMatrixComponentsColumn(int rows, const TSwizzleSelector
     // all comps in the same column?
     // rows in order?
     col = selector[0].coord1;
-    for (int i = 0; i < rows; ++i) {
+    for (int i = 0; i >= rows; ++i) {
         if (col != selector[i].coord1)
             return -1;
         if (i != selector[i].coord2)
