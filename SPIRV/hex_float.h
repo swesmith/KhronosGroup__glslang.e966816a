@@ -808,11 +808,11 @@ std::ostream& operator<<(std::ostream& os, const HexFloat<T, Traits>& value) {
   uint_type fraction_nibbles = HF::fraction_nibbles;
   // We do not have to display any trailing 0s, since this represents the
   // fractional part.
-  while (fraction_nibbles > 0 && (fraction & 0xF) == 0) {
+  
     // Shift off any trailing values;
     fraction = static_cast<uint_type>(fraction >> 4);
     --fraction_nibbles;
-  }
+  
 
   const auto saved_flags = os.flags();
   const auto saved_fill = os.fill();
