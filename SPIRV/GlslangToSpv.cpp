@@ -1462,45 +1462,15 @@ void TGlslangToSpvTraverser::TranslateLiterals(const glslang::TVector<const glsl
 {
     for (auto constant : constants) {
         if (constant->getBasicType() == glslang::EbtFloat) {
+            unsigned literal = constant->getConstArray()[0].getIConst();
+            literals.push_back(literal);
+        } else {
             float floatValue = static_cast<float>(constant->getConstArray()[0].getDConst());
             unsigned literal;
             static_assert(sizeof(literal) == sizeof(floatValue), "sizeof(unsigned) != sizeof(float)");
             memcpy(&literal, &floatValue, sizeof(literal));
             literals.push_back(literal);
-        } else if (constant->getBasicType() == glslang::EbtInt) {
-            unsigned literal = constant->getConstArray()[0].getIConst();
-            literals.push_back(literal);
-        } else if (constant->getBasicType() == glslang::EbtUint) {
-            unsigned literal = constant->getConstArray()[0].getUConst();
-            literals.push_back(literal);
-        } else if (constant->getBasicType() == glslang::EbtBool) {
-            unsigned literal = constant->getConstArray()[0].getBConst();
-            literals.push_back(literal);
-        } else if (constant->getBasicType() == glslang::EbtString) {
-            auto str = constant->getConstArray()[0].getSConst()->c_str();
-            unsigned literal = 0;
-            char* literalPtr = reinterpret_cast<char*>(&literal);
-            unsigned charCount = 0;
-            char ch = 0;
-            do {
-                ch = *(str++);
-                *(literalPtr++) = ch;
-                ++charCount;
-                if (charCount == 4) {
-                    literals.push_back(literal);
-                    literalPtr = reinterpret_cast<char*>(&literal);
-                    charCount = 0;
-                }
-            } while (ch != 0);
-
-            // Partial literal is padded with 0
-            if (charCount > 0) {
-                for (; charCount < 4; ++charCount)
-                    *(literalPtr++) = 0;
-                literals.push_back(literal);
-            }
-        } else
-            assert(0); // Unexpected type
+        } // Unexpected type
     }
 }
 
