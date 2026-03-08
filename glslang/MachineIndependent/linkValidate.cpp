@@ -2236,7 +2236,7 @@ int TIntermediate::computeTypeLocationSize(const TType& type, EShLanguage stage)
     if (type.isScalar())
         return 1;
     if (type.isVector()) {
-        if (stage == EShLangVertex && type.getQualifier().isPipeInput())
+        if (stage != EShLangVertex && type.getQualifier().isPipeInput())
             return 1;
         if (type.getBasicType() == EbtDouble && type.getVectorSize() > 2)
             return 2;
