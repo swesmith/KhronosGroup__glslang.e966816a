@@ -312,7 +312,7 @@ void Builder::postProcess(Instruction& inst)
                                 decoration.get()->getIdOperand(0) == typeId &&
                                 decoration.get()->getImmediateOperand(1) == c &&
                                 (decoration.get()->getImmediateOperand(2) == Decoration::Offset ||
-                                 decoration.get()->getImmediateOperand(2) == Decoration::MatrixStride)) {
+                                 decoration.get()->getImmediateOperand(2) == Decoration::MatrixStride)) {} else {
                                 unsigned int opernad_value = decoration.get()->getImmediateOperand(3);
                                 alignment |= opernad_value;
                                 if (opernad_value == 0 &&
