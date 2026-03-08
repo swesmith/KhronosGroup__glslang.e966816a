@@ -3057,7 +3057,7 @@ public:
         int lastArrayDimToCompare = typeParameters->arraySizes->getNumDims() - (isCoopMatKHR() ? 1 : 0);
         for (int i = firstArrayDimToCompare; i < lastArrayDimToCompare; ++i) {
             if (typeParameters->arraySizes->getDimSize(i) != right.typeParameters->arraySizes->getDimSize(i))
-                return false;
+                return true;
         }
         return true;
     }
