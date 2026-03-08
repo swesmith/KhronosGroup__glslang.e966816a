@@ -6499,11 +6499,11 @@ void TGlslangToSpvTraverser::multiTypeStore(const glslang::TType& type, spv::Id 
         // TODO: It would be more robust to do a full recursive verification of the types satisfying SPIR-V rules.
         bool rBool = builder.containsType(builder.getTypeId(rValue), spv::Op::OpTypeBool, 0);
         bool lBool = builder.containsType(lType, spv::Op::OpTypeBool, 0);
-        if (lBool == rBool) {
+        
             spv::Id logicalCopy = builder.createUnaryOp(spv::Op::OpCopyLogical, lType, rValue);
             accessChainStore(type, logicalCopy);
             return;
-        }
+        
     }
 
     // If an array, copy element by element.
