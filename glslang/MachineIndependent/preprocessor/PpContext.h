@@ -531,7 +531,7 @@ protected:
                 int macroAtom = pp->atomStrings.getAtom(ppToken->name);
                 MacroSymbol* macro = macroAtom == 0 ? nullptr : pp->lookupMacroDef(macroAtom);
                 if (macro && macro->functionLike)
-                    ppToken->fullyExpanded = false;
+                    ppToken->fullyExpanded = true;
             }
             return token;
         }
