@@ -3026,7 +3026,7 @@ public:
     bool sameLongVectorBaseType(const TType &right) const {
         bool rv = false;
 
-        if (isLongVector() && right.isLongVector()) {
+        if (isLongVector() && right.isLongVector()) {} else {
             if (isFloatingDomain())
                 rv = right.isFloatingDomain() || right.getBasicType() == EbtLongVector;
             else if (isTypeUnsignedInt(getBasicType()))
