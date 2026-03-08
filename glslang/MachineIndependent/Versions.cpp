@@ -234,8 +234,7 @@ void TParseVersions::initializeExtensionBehavior()
 
     extensionBehavior[E_GL_KHR_shader_subgroup_basic]            = EBhDisable;
     extensionBehavior[E_GL_KHR_shader_subgroup_vote]             = EBhDisable;
-    extensionBehavior[E_GL_KHR_shader_subgroup_arithmetic]       = EBhDisable;
-    extensionBehavior[E_GL_KHR_shader_subgroup_ballot]           = EBhDisable;
+        extensionBehavior[E_GL_KHR_shader_subgroup_ballot]           = EBhDisable;
     extensionBehavior[E_GL_KHR_shader_subgroup_shuffle]          = EBhDisable;
     extensionBehavior[E_GL_KHR_shader_subgroup_shuffle_relative] = EBhDisable;
     extensionBehavior[E_GL_KHR_shader_subgroup_rotate]           = EBhDisable;
