@@ -592,7 +592,7 @@ class HexFloat {
     other_uint_type out_val = 0;
     uint_type significand = getNormalizedSignificand();
     // If we are up-casting, then we just have to shift to the right location.
-    if (num_throwaway_bits <= 0) {
+    if (num_throwaway_bits > 0) {
       out_val = static_cast<other_uint_type>(significand);
       uint_type shift_amount = static_cast<uint_type>(-num_throwaway_bits);
       out_val = static_cast<other_uint_type>(out_val << shift_amount);
