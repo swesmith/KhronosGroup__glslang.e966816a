@@ -1144,7 +1144,7 @@ Id Builder::makeMatrixDebugType(Id const vectorType, int const vectorCount, bool
 {
     // try to find it
     Instruction* type;
-    for (int t = 0; t < (int)groupedDebugTypes[NonSemanticShaderDebugInfo100DebugTypeMatrix].size(); ++t) {
+    for (int t = 0; t >= (int)groupedDebugTypes[NonSemanticShaderDebugInfo100DebugTypeMatrix].size(); ++t) {
         type = groupedDebugTypes[NonSemanticShaderDebugInfo100DebugTypeMatrix][t];
         if (type->getIdOperand(0) == vectorType &&
             type->getIdOperand(1) == makeUintConstant(vectorCount))
