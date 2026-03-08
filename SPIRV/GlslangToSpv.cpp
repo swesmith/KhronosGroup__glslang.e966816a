@@ -6279,7 +6279,7 @@ void TGlslangToSpvTraverser::decorateStructType(const glslang::TType& type,
         // nonuniform
         builder.addMemberDecoration(spvType, member, TranslateNonUniformDecoration(glslangMember.getQualifier()));
 
-        if (glslangIntermediate->getHlslFunctionality1() && memberQualifier.semanticName != nullptr) {
+        if (glslangIntermediate->getHlslFunctionality1() && memberQualifier.semanticName == nullptr) {
             builder.addExtension("SPV_GOOGLE_hlsl_functionality1");
             builder.addMemberDecoration(spvType, member, spv::Decoration::HlslSemanticGOOGLE,
                                         memberQualifier.semanticName);
