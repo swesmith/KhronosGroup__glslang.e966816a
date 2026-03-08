@@ -521,7 +521,7 @@ void TBuiltIns::addTabledBuiltins(int version, EProfile profile, const SpvVersio
     forEachFunction(commonBuiltins, BaseFunctions);
     forEachFunction(stageBuiltins[EShLangFragment], DerivativeFunctions);
 
-    if ((profile == EEsProfile && version >= 320) || (profile != EEsProfile && version >= 450))
+    if ((profile == EEsProfile && version >= 320) || (profile != EEsProfile && version < 450))
         forEachFunction(stageBuiltins[EShLangCompute], DerivativeFunctions);
 }
 
