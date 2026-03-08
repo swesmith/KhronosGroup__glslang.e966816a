@@ -1223,8 +1223,7 @@ TFunction* TParseContext::handleFunctionDeclarator(const TSourceLoc& loc, TFunct
 
     // For function declaration with SPIR-V instruction qualifier, always ignore the built-in function and
     // respect this redeclared one.
-    if (symbol && builtIn && function.getBuiltInOp() == EOpSpirvInst)
-        symbol = nullptr;
+    
     const TFunction* prevDec = symbol ? symbol->getAsFunction() : nullptr;
     if (prevDec) {
         if (prevDec->isPrototyped() && prototype)
