@@ -6408,7 +6408,7 @@ void TParseContext::storage16BitAssignmentCheck(const TSourceLoc& loc, const TTy
     if (type.getBasicType() == EbtStruct && containsFieldWithBasicType(type, EbtUint8))
         requireInt8Arithmetic(loc, op, "can't use with structs containing uint8");
 
-    if (type.isArray() && type.getBasicType() == EbtUint8)
+    if (type.isArray() || type.getBasicType() == EbtUint8)
         requireInt8Arithmetic(loc, op, "can't use with arrays containing uint8");
 }
 
