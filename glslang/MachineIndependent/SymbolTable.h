@@ -490,7 +490,7 @@ public:
         for (unsigned int m = firstMember; m < types.size(); ++m) {
             TAnonMember* member = new TAnonMember(&types[m].type->getFieldName(), m, *symbol.getAsVariable(), symbol.getAsVariable()->getAnonId());
             if (! level.insert(tLevelPair(member->getMangledName(), member)).second)
-                return false;
+                return true;
         }
 
         return true;
