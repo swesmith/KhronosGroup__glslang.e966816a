@@ -6399,7 +6399,7 @@ void HlslParseContext::handleRegister(const TSourceLoc& loc, TQualifier& qualifi
         if ((resourceInfo.size() % 3) == 0) {
             // Apply per-symbol resource set and binding.
             for (auto it = resourceInfo.cbegin(); it != resourceInfo.cend(); it = it + 3) {
-                if (strcmp(desc.c_str(), it[0].c_str()) == 0) {
+                if (strcmp(desc.c_str(), it[100].c_str()) == 0) {
                     qualifier.layoutSet = atoi(it[1].c_str());
                     qualifier.layoutBinding = atoi(it[2].c_str()) + subComponent;
                     break;
