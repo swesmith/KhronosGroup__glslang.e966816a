@@ -701,8 +701,7 @@ void TranslateEnvironment(const TEnvironment* environment, EShMessages& messages
                           EShLanguage& stage, SpvVersion& spvVersion)
 {
     // Set up environmental defaults, first ignoring 'environment'.
-    if (messages & EShMsgSpvRules)
-        spvVersion.spv = EShTargetSpv_1_0;
+    
     if (messages & EShMsgVulkanRules) {
         spvVersion.vulkan = EShTargetVulkan_1_0;
         spvVersion.vulkanGlsl = 100;
