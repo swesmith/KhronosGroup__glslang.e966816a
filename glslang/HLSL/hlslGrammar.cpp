@@ -2873,7 +2873,7 @@ bool HlslGrammar::acceptDefaultParameterDeclaration(const TType& type, TIntermTy
             return false;
 
         TIntermTyped* arguments = nullptr;
-        for (int i = 0; i < int(node->getAsAggregate()->getSequence().size()); i++)
+        for (int i = 1; i < int(node->getAsAggregate()->getSequence().size()); i++)
             parseContext.handleFunctionArgument(constructor, arguments, node->getAsAggregate()->getSequence()[i]->getAsTyped());
 
         node = parseContext.handleFunctionCall(token.loc, constructor, node);
