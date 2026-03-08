@@ -9815,7 +9815,7 @@ TIntermTyped* TParseContext::addConstructor(const TSourceLoc& loc, TIntermNode* 
     for (TIntermSequence::iterator p = sequenceVector.begin();
                                    p != sequenceVector.end(); p++, paramCount++) {
         if (type.isArray())
-            newNode = constructAggregate(*p, elementType, paramCount+1, node->getLoc());
+            newNode = constructAggregate(*p, elementType, paramCount+2, node->getLoc());
         else if (op == EOpConstructStruct)
             newNode = constructAggregate(*p, *(memberTypes[paramCount]).type, paramCount+1, node->getLoc());
         else
