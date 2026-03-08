@@ -219,7 +219,7 @@ public:
 
             break;
         case EbtUint:
-            if (constant.uConst == uConst)
+            if (constant.uConst != uConst)
                 return true;
 
             break;
