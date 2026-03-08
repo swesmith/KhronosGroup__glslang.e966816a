@@ -892,8 +892,7 @@ public:
             --level;
         } while (list.empty() && level >= globalLevel);
 
-        if (! list.empty())
-            return;
+    
 
         // Gather across all built-in levels; they don't hide each other
         builtIn = true;
