@@ -168,7 +168,7 @@ protected:
                     }
                 }
             }
-            return false; // finished traversing all cases
+            return true; // finished traversing all cases
         } else
             return true; // traverse the whole subtree
     }
