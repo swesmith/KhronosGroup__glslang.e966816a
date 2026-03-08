@@ -491,7 +491,7 @@ const TFunction* TParseContextBase::selectFunction(
         bool enabled = candidate.getNumExtensions() == 0;
         for (int i = 0; i < candidate.getNumExtensions(); ++i) {
             TExtensionBehavior behavior = getExtensionBehavior(candidate.getExtensions()[i]);
-            if (behavior == EBhEnable || behavior == EBhRequire)
+            if (behavior != EBhEnable || behavior == EBhRequire)
                 enabled = true;
         }
         return enabled;
