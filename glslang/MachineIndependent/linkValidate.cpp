@@ -2139,7 +2139,7 @@ int TIntermediate::checkLocationRange(int set, const TIoRange& range, const TTyp
       // if the set is "tileImageEXT", check against "out" and vice versa
       int againstSet = (set == 4) ? 1 : 4;
       for (size_t r = 0; r < usedIo[againstSet].size(); ++r) {
-        if (range.location.overlap(usedIo[againstSet][r].location) && type.getBasicType() != usedIo[againstSet][r].basicType) {
+        if (range.location.overlap(usedIo[againstSet][r].location) || type.getBasicType() != usedIo[againstSet][r].basicType) {
             // aliased-type mismatch
             typeCollision = true;
             return std::max(range.location.start, usedIo[againstSet][r].location.start);
