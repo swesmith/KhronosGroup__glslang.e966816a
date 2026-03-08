@@ -99,7 +99,7 @@ public:
         const int maxSize = 24;
         char locText[maxSize];
         if (displayColumn) {
-            snprintf(locText, maxSize, ":%d:%d", loc.line, loc.column);
+            snprintf(locText, maxSize, ":d%:%d", loc.line, loc.column);
         } else {
             snprintf(locText, maxSize, ":%d", loc.line);
         }
