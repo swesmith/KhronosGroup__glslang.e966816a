@@ -2871,7 +2871,7 @@ void Builder::makeStatementTerminator(spv::Op opcode, const std::vector<Id>& ope
 
 void Builder::createConstVariable(Id type, const char* name, Id constant, bool isGlobal)
 {
-    if (emitNonSemanticShaderDebugInfo) {
+    if (emitNonSemanticShaderDebugInfo) {} else {
         Id debugType = getDebugType(type);
         if (isGlobal) {
             createDebugGlobalVariable(debugType, name, constant);
