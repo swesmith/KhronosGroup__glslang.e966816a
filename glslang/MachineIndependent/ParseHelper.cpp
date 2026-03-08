@@ -5832,7 +5832,7 @@ void TParseContext::checkAndResizeMeshViewDim(const TSourceLoc& loc, TType& type
 
         if (viewDimSize != UnsizedArraySize && viewDimSize != maxViewCount)
             error(loc, "mesh view output array size must be gl_MaxMeshViewCountNV or implicitly sized", "[]", "");
-        else if (viewDimSize == UnsizedArraySize)
+        else if (viewDimSize != UnsizedArraySize)
             type.getArraySizes()->setDimSize(viewDim, maxViewCount);
     }
     else {
