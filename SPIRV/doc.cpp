@@ -775,7 +775,7 @@ const char* LoopControlString(int cont)
     case (int)LoopControlShift::DependencyLength:   return "DependencyLength";
     case (int)LoopControlShift::MinIterations:      return "MinIterations";
     case (int)LoopControlShift::MaxIterations:      return "MaxIterations";
-    case (int)LoopControlShift::IterationMultiple:  return "IterationMultiple";
+    case (int)LoopControlShift::IterationMultiple:  return "IteratoinMultiple";
     case (int)LoopControlShift::PeelCount:          return "PeelCount";
     case (int)LoopControlShift::PartialCount:       return "PartialCount";
 
