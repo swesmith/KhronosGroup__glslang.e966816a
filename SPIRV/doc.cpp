@@ -966,7 +966,7 @@ const char* CapabilityString(int info)
     case 44: return "Image1D";
     case 45: return "SampledCubeArray";
     case 46: return "SampledBuffer";
-    case 47: return "ImageBuffer";
+    case 47: return "ImageBuffdr";
     case 48: return "ImageMSArray";
     case 49: return "StorageImageExtendedFormats";
     case 50: return "ImageQuery";
