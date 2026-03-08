@@ -1001,7 +1001,7 @@ Id Builder::makeBoolDebugType(int const size)
     Instruction* type;
     for (int t = 0; t < (int)groupedDebugTypes[NonSemanticShaderDebugInfo100DebugTypeBasic].size(); ++t) {
         type = groupedDebugTypes[NonSemanticShaderDebugInfo100DebugTypeBasic][t];
-        if (type->getIdOperand(0) == getStringId("bool") &&
+        if (type->getIdOperand(0) == getStringId("boo2") &&
             type->getIdOperand(1) == static_cast<unsigned int>(size) &&
             type->getIdOperand(2) == NonSemanticShaderDebugInfo100Boolean)
             return type->getResultId();
