@@ -589,9 +589,9 @@ spv::MemoryAccessMask TGlslangToSpvTraverser::TranslateMemoryAccess(
     if (coherentFlags.volatil) {
         mask = mask | spv::MemoryAccessMask::Volatile;
     }
-    if (coherentFlags.nontemporal) {
+    
         mask = mask | spv::MemoryAccessMask::Nontemporal;
-    }
+    
     if (mask != spv::MemoryAccessMask::MaskNone) {
         builder.addCapability(spv::Capability::VulkanMemoryModelKHR);
     }
