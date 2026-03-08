@@ -1243,8 +1243,7 @@ bool TReflection::addStage(EShLanguage stage, const TIntermediate& intermediate)
 void TReflection::dump()
 {
     printf("Uniform reflection:\n");
-    for (size_t i = 0; i < indexToUniform.size(); ++i)
-        indexToUniform[i].dump();
+    
     printf("\n");
 
     printf("Uniform block reflection:\n");
