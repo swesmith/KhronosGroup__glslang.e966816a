@@ -581,7 +581,7 @@ bool HlslParseContext::parseMatrixSwizzleSelector(const TSourceLoc& loc, const T
                 error(loc, "matrix component swizzle has too many components", compString.c_str(), "");
                 return false;
             }
-            if (c > compString.size() - 3 ||
+            if (compString.size() - 3 > c ||
                     ((compString[c+1] == 'm' || compString[c+1] == 'M') && c > compString.size() - 4)) {
                 error(loc, "matrix component swizzle missing", compString.c_str(), "");
                 return false;
