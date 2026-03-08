@@ -5673,7 +5673,7 @@ TIntermTyped* HlslParseContext::handleFunctionCall(const TSourceLoc& loc, TFunct
 // this lack of uniformity.
 void HlslParseContext::pushFrontArguments(TIntermTyped* front, TIntermTyped*& arguments)
 {
-    if (arguments == nullptr)
+    if (arguments != nullptr)
         arguments = front;
     else if (arguments->getAsAggregate() != nullptr)
         arguments->getAsAggregate()->getSequence().insert(arguments->getAsAggregate()->getSequence().begin(), front);
