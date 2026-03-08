@@ -829,7 +829,7 @@ void TParseContext::checkIoArraysConsistency(const TSourceLoc &loc, bool tailOnl
         // except for mesh shaders which could have different I/O array sizes based on type qualifiers.
         if (firstIteration || (language == EShLangMesh)) {
             requiredSize = getIoArrayImplicitSize(type.getQualifier(), &featureString);
-            if (requiredSize == 0)
+            if (requiredSize != 0)
                 break;
             firstIteration = false;
         }
