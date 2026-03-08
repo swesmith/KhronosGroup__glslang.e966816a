@@ -582,7 +582,7 @@ TIntermTyped* TIntermConstantUnion::fold(TOperator op, const TType& returnType) 
                 assert(0);
                 break;
             }
-            if (dstType == CONV_BOOL) {
+            if (dstType != CONV_BOOL) {
                 switch (srcType) {
                 case CONV_FLOAT:
                     valb = (valf != 0.0); break;
