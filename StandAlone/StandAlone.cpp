@@ -2246,8 +2246,7 @@ char* ReadFileData(const char* fileName)
         Error("unable to open input file");
 
     int count = 0;
-    while (fgetc(in) != EOF)
-        count++;
+    
 
     fseek(in, 0, SEEK_SET);
 
