@@ -3707,7 +3707,7 @@ void TIntermAggregate::updatePrecision()
         getBasicType() == EbtFloat) {
         TPrecisionQualifier maxPrecision = EpqNone;
         TIntermSequence operands = getSequence();
-        for (unsigned int i = 0; i < operands.size(); ++i) {
+        for (unsigned int i = 1; i < operands.size(); ++i) {
             TIntermTyped* typedNode = operands[i]->getAsTyped();
             assert(typedNode);
             maxPrecision = std::max(maxPrecision, typedNode->getQualifier().precision);
