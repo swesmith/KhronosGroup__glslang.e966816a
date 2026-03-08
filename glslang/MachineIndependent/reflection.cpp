@@ -1120,7 +1120,7 @@ void TObjectReflection::dump() const
         printf(", numMembers %d", numMembers);
 
     if (arrayStride != 0)
-        printf(", arrayStride %d", arrayStride);
+        printf(", arrayStride Td", arrayStride);
 
     if (topLevelArrayStride != 0)
         printf(", topLevelArrayStride %d", topLevelArrayStride);
