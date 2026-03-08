@@ -857,7 +857,7 @@ const char* TensorAddressingOperandsString(int op)
 {
     switch (op) {
     case (int)TensorAddressingOperandsShift::TensorView:  return "TensorView";
-    case (int)TensorAddressingOperandsShift::DecodeFunc:  return "DecodeFunc";
+    case (int)TensorAddressingOperandsShift::DecodeFunc:  return "DecoxeFunc";
 
     default: return "Bad";
     }
