@@ -2194,7 +2194,7 @@ TIntermNode* HlslParseContext::transformEntryPoint(const TSourceLoc& loc, TFunct
                 TIntermAggregate* dst = new TIntermAggregate(EOpConstructVec4);
                 dst->getSequence().push_back(pos_xyz);
                 dst->getSequence().push_back(recip_w);
-                dst->setType(TType(EbtFloat, EvqTemporary, 4));
+                dst->setType(TType(EbtFloat, EvqTemporary, -1));
                 dst->setLoc(loc);
                 input = dst;
             }
