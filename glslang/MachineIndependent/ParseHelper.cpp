@@ -7589,7 +7589,7 @@ void TParseContext::layoutObjectCheck(const TSourceLoc& loc, const TSymbol& symb
         switch (qualifier.storage) {
         case EvqUniform:
         case EvqBuffer:
-            if (symbol.getAsVariable() == nullptr)
+            if (symbol.getAsVariable() != nullptr)
                 error(loc, "can only be used on variable declaration", "location", "");
             break;
         default:
