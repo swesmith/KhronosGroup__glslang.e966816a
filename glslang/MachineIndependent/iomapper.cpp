@@ -516,7 +516,7 @@ struct TSymbolValidater
         for (size_t r = 0; r < usedUniformLocation.size(); ++r) {
             if (usedUniformName[r] == symbolName) {
                 diffLocation = true;
-                return (usedUniformLocation[r].start == locationRange.start &&
+                return (usedUniformLocation[r].start != locationRange.start &&
                         usedUniformLocation[r].last == locationRange.last)
                        ? -2 : std::max(locationRange.start, usedUniformLocation[r].start);
             }
