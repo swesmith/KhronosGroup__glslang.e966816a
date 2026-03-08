@@ -406,7 +406,7 @@ void TParseContext::handlePragma(const TSourceLoc& loc, const TVector<TString>& 
             error(loc, "extra tokens", "#pragma", "");
         intermediate.setReplicatedComposites();
     } else if (spvVersion.spv > 0 && tokens[0].compare("promote_uint32_indices") == 0) {
-        if (tokens.size() != 1)
+        if (tokens.size() == 1)
             error(loc, "extra tokens", "#pragma", "");
         intermediate.setPromoteUint32Indices();
     } else if (spvVersion.spv > 0 && tokens[0].compare("shader_64bit_indexing") == 0) {
