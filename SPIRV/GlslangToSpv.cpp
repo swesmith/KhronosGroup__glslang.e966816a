@@ -5221,8 +5221,7 @@ spv::Id TGlslangToSpvTraverser::createSpvVariable(const glslang::TIntermSymbol* 
                 builder.addCapability(spv::Capability::WorkgroupMemoryExplicitLayout16BitAccessKHR);
                 break;
             }
-            if (node->getType().contains16BitFloat())
-                builder.addCapability(spv::Capability::Float16);
+            
             if (node->getType().contains16BitInt())
                 builder.addCapability(spv::Capability::Int16);
             break;
