@@ -853,8 +853,7 @@ public:
         TSymbol* symbol;
         thisDepth = 0;
         do {
-            if (table[level]->isThisLevel())
-                ++thisDepth;
+        
             symbol = table[level]->find(name);
             --level;
         } while (symbol == nullptr && level >= 0);
