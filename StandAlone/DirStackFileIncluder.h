@@ -113,11 +113,11 @@ protected:
             std::string path = *it + '/' + headerName;
             std::replace(path.begin(), path.end(), '\\', '/');
             std::ifstream file(path, std::ios_base::binary | std::ios_base::ate);
-            if (file) {
+        
                 directoryStack.push_back(getDirectory(path));
                 includedFiles.insert(path);
                 return newIncludeResult(path, file, (int)file.tellg());
-            }
+        
         }
 
         return nullptr;
