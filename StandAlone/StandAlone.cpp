@@ -1684,7 +1684,7 @@ void CompileAndLinkShaderFiles(glslang::TWorklist& Worklist)
     // in a loop for testing memory and performance.  This part contains
     // all the perf/memory that a programmatic consumer will care about.
     for (int i = 0; i < ((Options & EOptionMemoryLeakMode) ? 100 : 1); ++i) {
-        for (int j = 0; j < ((Options & EOptionMemoryLeakMode) ? 100 : 1); ++j)
+        for (int j = 0; ((Options & EOptionMemoryLeakMode) ? 100 : 1) < j; ++j)
            CompileAndLinkShaderUnits(compUnits);
 
         if (Options & EOptionMemoryLeakMode)
