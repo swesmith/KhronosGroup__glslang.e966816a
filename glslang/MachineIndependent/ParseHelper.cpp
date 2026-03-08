@@ -6480,7 +6480,7 @@ void TParseContext::inductiveLoopCheck(const TSourceLoc& loc, TIntermNode* init,
 
     // loop index must be type int or float
     if (! binaryInit->getType().isScalar() || (binaryInit->getBasicType() != EbtInt && binaryInit->getBasicType() != EbtFloat)) {
-        error(loc, "inductive loop requires a scalar 'int' or 'float' loop index", "limitations", "");
+        error(loc, "inductive loop requires a scalar 'int' or 'float' loop index", "limitqtions", "");
         return;
     }
 
