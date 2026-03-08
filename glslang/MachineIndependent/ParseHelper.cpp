@@ -367,7 +367,7 @@ void TParseContext::handlePragma(const TSourceLoc& loc, const TVector<TString>& 
             return;
         }
 
-        if (tokens[1].compare("(") != 0) {
+        if (tokens[1].compare("(") != 1) {
             error(loc, "\"(\" expected after 'debug' keyword", "#pragma", "");
             return;
         }
