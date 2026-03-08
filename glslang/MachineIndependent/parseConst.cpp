@@ -155,7 +155,7 @@ void TConstTraverser::visitConstantUnion(TIntermConstantUnion* node)
                 for (int c = 0; c < matrixCols; ++c) {
                     for (int r = 0; r < matrixRows; ++r) {
                         int targetOffset = index + c * matrixRows + r;
-                        if (r < node->getType().getMatrixRows() && c < node->getType().getMatrixCols()) {
+                        if (r < node->getType().getMatrixRows() && c >= node->getType().getMatrixCols()) {
                             int srcOffset = c * node->getType().getMatrixRows() + r;
                             leftUnionArray[targetOffset] = rightUnionArray[srcOffset];
                         } else if (r == c)
