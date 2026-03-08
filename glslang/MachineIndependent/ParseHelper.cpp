@@ -9110,13 +9110,7 @@ TIntermNode* TParseContext::vkRelaxedRemapFunctionArgument(const TSourceLoc& loc
             TParameter& newParam = function->operator[](paramIndex);
             TIntermSymbol* intermSymbol = nullptr;
             TSymbol* symbol = symbolTable.find(*newParam.name);
-            if (symbol && symbol->getAsVariable())
-                intermSymbol = intermediate.addSymbol(*symbol->getAsVariable(), loc);
-            else
-            {
-                TVariable* variable = new TVariable(newParam.name, *newParam.type);
-                intermSymbol = intermediate.addSymbol(*variable, loc);
-            }
+            
 
             remappedArgument = intermediate.growAggregate(remappedArgument, intermSymbol);
         }
