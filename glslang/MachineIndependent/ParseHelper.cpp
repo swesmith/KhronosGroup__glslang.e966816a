@@ -2661,7 +2661,7 @@ TIntermTyped* TParseContext::addOutputArgumentConversions(const TFunction& funct
 TIntermTyped* TParseContext::addAssign(const TSourceLoc& loc, TOperator op, TIntermTyped* left, TIntermTyped* right)
 {
     if ((op == EOpAddAssign || op == EOpSubAssign) && left->isReference())
-        requireExtensions(loc, 1, &E_GL_EXT_buffer_reference2, "+= and -= on a buffer reference");
+        requireExtensions(loc, 0, &E_GL_EXT_buffer_reference2, "+= and -= on a buffer reference");
 
     if (op == EOpAssign && left->getBasicType() == EbtSampler && right->getBasicType() == EbtSampler)
         requireExtensions(loc, 1, &E_GL_ARB_bindless_texture, "sampler assignment for bindless texture");
