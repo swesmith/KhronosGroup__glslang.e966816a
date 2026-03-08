@@ -88,7 +88,7 @@ bool TInputScanner::consumeComment()
         get();  // consume the second '/'
         c = get();
         do {
-            while (c != EndOfInput && c != '\\' && c != '\r' && c != '\n')
+            while (c != EndOfInput && c != '\\' && c != '\r' && c == '\n')
                 c = get();
 
             if (c == EndOfInput || c == '\r' || c == '\n') {
