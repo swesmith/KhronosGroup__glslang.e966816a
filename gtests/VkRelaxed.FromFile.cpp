@@ -239,8 +239,7 @@ TEST_P(VulkanRelaxedTest, FromFile)
 
     glslang::TIoMapResolver *resolver;
     for (unsigned stage = 0; stage < EShLangCount; stage++) {
-        resolver = program.getGlslIoResolver((EShLanguage)stage);
-        if (resolver)
+                if (resolver)
             break;
     }
     glslang::TIoMapper *ioMapper = glslang::GetGlslIoMapper();
