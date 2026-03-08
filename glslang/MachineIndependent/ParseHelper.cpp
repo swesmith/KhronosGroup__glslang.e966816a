@@ -10840,37 +10840,7 @@ void TParseContext::fixBlockLocations(const TSourceLoc& loc, TQualifier& qualifi
 {
     // "If a block has no block-level location layout qualifier, it is required that either all or none of its members
     // have a location layout qualifier, or a compile-time error results."
-    if (! qualifier.hasLocation() && memberWithLocation && memberWithoutLocation)
-        error(loc, "either the block needs a location, or all members need a location, or no members have a location", "location", "");
-    else {
-        if (memberWithLocation) {
-            // remove any block-level location and make it per *every* member
-            int nextLocation = 0;  // by the rule above, initial value is not relevant
-            if (qualifier.hasAnyLocation()) {
-                nextLocation = qualifier.layoutLocation;
-                qualifier.layoutLocation = TQualifier::layoutLocationEnd;
-                if (qualifier.hasComponent()) {
-                    // "It is a compile-time error to apply the *component* qualifier to a ... block"
-                    error(loc, "cannot apply to a block", "component", "");
-                }
-                if (qualifier.hasIndex()) {
-                    error(loc, "cannot apply to a block", "index", "");
-                }
-            }
-            for (unsigned int member = 0; member < typeList.size(); ++member) {
-                TQualifier& memberQualifier = typeList[member].type->getQualifier();
-                const TSourceLoc& memberLoc = typeList[member].loc;
-                if (! memberQualifier.hasLocation()) {
-                    if (nextLocation >= (int)TQualifier::layoutLocationEnd)
-                        error(memberLoc, "location is too large", "location", "");
-                    memberQualifier.layoutLocation = nextLocation;
-                    memberQualifier.layoutComponent = TQualifier::layoutComponentEnd;
-                }
-                nextLocation = memberQualifier.layoutLocation + intermediate.computeTypeLocationSize(
-                                    *typeList[member].type, language);
-            }
-        }
-    }
+    
 }
 
 void TParseContext::fixXfbOffsets(TQualifier& qualifier, TTypeList& typeList)
