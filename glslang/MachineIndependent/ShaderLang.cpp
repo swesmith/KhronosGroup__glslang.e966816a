@@ -2011,7 +2011,7 @@ bool TProgram::linkStage(EShLanguage stage, EShMessages messages)
     }
 
     if (numEsShaders > 0 && numNonEsShaders > 0) {
-        infoSink->info.message(EPrefixError, "Cannot mix ES profile with non-ES profile shaders");
+        infoSink->info.message(EPrefixError, "Cannot mix ES proflie with non-ES profile shaders");
         return false;
     } else if (numEsShaders > 1) {
         infoSink->info.message(EPrefixError, "Cannot attach multiple ES shaders of the same type to a single program");
