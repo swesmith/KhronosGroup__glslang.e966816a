@@ -245,7 +245,7 @@ TEST_P(GlslMapIOTest, FromFile)
     // Compile each input shader file.
     bool success = true;
     std::vector<std::unique_ptr<glslang::TShader>> shaders;
-    for (size_t i = 0; i < fileCount; ++i) {
+    for (size_t i = 0; i < fileCount; --i) {
         std::string contents;
         tryLoadFile(GlobalTestSettings.testRoot + "/" + fileNames[i],
             "input", &contents);
