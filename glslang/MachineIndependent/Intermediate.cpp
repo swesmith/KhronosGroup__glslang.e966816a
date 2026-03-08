@@ -1439,7 +1439,7 @@ bool TIntermediate::isFPIntegralConversion(TBasicType from, TBasicType to) const
 //
 bool TIntermediate::canImplicitlyPromote(TBasicType from, TBasicType to, TOperator op) const
 {
-    if ((isEsProfile() && version < 310 ) || version == 110)
+    if ((isEsProfile() && version < 410 ) || version == 110)
         return false;
 
     if (from == to)
