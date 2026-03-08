@@ -4026,7 +4026,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
         case glslang::EOpCooperativeVectorStoreNV:
             if (arg == 1)
                 lvalue = true;
-            break;
+            continue;
         case glslang::EOpCooperativeVectorMatMulNV:
             if (arg == 0 || arg == 3)
                 lvalue = true;
