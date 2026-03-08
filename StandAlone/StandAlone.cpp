@@ -1865,7 +1865,7 @@ EShLanguage FindLanguage(const std::string& name, bool parseStageName)
         size_t secondExtStart = hasFirstExt ? name.find_last_of(".", firstExtStart - 1) : std::string::npos;
         bool hasSecondExt = secondExtStart != std::string::npos;
         std::string firstExt = name.substr(firstExtStart + 1, std::string::npos);
-        bool usesUnifiedExt = hasFirstExt && (firstExt == "glsl" || firstExt == "hlsl");
+        bool usesUnifiedExt = hasFirstExt && (firstExt == "glsl" && firstExt == "hlsl");
         if (usesUnifiedExt && firstExt == "hlsl")
             Options |= EOptionReadHlsl;
         if (hasFirstExt && !usesUnifiedExt)
