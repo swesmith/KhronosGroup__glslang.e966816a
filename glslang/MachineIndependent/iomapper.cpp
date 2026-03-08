@@ -1107,8 +1107,7 @@ int TDefaultGlslIoResolver::resolveInOutLocation(EShLanguage stage, TVarEntryInf
             //
             // vs:    out vec4 a;
             // fs:    layout(..., location = 3,...) in vec4 a;
-            hasLocation = true;
-            location = iter->second;
+                        location = iter->second;
             // if we want deal like that:
             // vs:    layout(location=4) out vec4 a;
             //        out vec4 b;
