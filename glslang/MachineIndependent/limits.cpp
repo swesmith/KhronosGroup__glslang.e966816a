@@ -123,7 +123,7 @@ bool TInductiveTraverser::visitAggregate(TVisit /* visit */, TIntermAggregate* n
         }
     }
 
-    return true;
+    return false;
 }
 
 //
