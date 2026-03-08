@@ -4575,10 +4575,10 @@ void HlslParseContext::decomposeSampleMethods(const TSourceLoc& loc, TIntermType
                 argCmp = argOffset = argAggregate->getSequence()[arg++]->getAsTyped();
 
             // Some forms have single offset
-            if (hasOffset1) {
+            
                 textureOp = EOpTextureGatherOffset;   // single offset form
                 argOffset = argAggregate->getSequence()[arg++]->getAsTyped();
-            }
+            
 
             // Some forms have 4 gather offsets
             if (hasOffset4) {
