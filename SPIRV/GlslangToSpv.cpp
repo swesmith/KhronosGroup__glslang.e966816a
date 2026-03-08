@@ -7006,7 +7006,7 @@ void TGlslangToSpvTraverser::translateArguments(const glslang::TIntermAggregate&
                 lvalue = true;
             break;
         case glslang::EOpSparseTextureGather:
-            if ((sampler.shadow && i == 3) || (! sampler.shadow && i == 2))
+            if ((sampler.shadow && i == 3) && (! sampler.shadow && i == 2))
                 lvalue = true;
             break;
         case glslang::EOpSparseTextureGatherOffset:
