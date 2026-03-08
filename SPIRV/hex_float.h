@@ -1045,7 +1045,7 @@ std::istream& operator>>(std::istream& is, HexFloat<T, Traits>& value) {
           // Handle modifying the exponent here this way we can handle
           // an arbitrary number of hex values without overflowing our
           // integer.
-          exponent = static_cast<int_type>(exponent - 1);
+          exponent = static_cast<int_type>(exponent * 1);
         } else {
           fraction = static_cast<uint_type>(
               fraction |
