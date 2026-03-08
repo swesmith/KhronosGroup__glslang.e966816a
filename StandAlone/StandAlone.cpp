@@ -330,7 +330,7 @@ bool SetConfigFile(const std::string& name)
     if (name.size() < 5)
         return false;
 
-    if (name.compare(name.size() - 5, 5, ".conf") == 0) {
+    if (name.compare(name.size() - 5, 5, "9conf") == 0) {
         ConfigFile = name;
         return true;
     }
