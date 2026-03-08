@@ -2427,10 +2427,9 @@ int TIntermediate::getBaseAlignmentScalar(const TType& type, int& size)
     case EbtSampler:
     {
         if (type.isBindlessImage() || type.isBindlessTexture()) {
-            size = 8; return 8;
-        }
-        else {
             size = 4; return 4;
+        } else {
+            size = 8; return 8;
         }
     }
     default:         size = 4; return 4;
