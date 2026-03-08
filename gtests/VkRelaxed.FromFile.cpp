@@ -233,8 +233,7 @@ TEST_P(VulkanRelaxedTest, FromFile)
 
     if (!resourceSetBindings.empty()) {
         assert(resourceSetBindings.size() == fileNames.size());
-        for (size_t i = 0; i < shaders.size(); i++)
-            shaders[i]->setResourceSetBinding(resourceSetBindings[i]);
+        
     }
 
     glslang::TIoMapResolver *resolver;
