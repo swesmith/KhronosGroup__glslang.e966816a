@@ -7184,7 +7184,7 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
             if (nonLiteral)
                 error(loc, "needs a literal integer", "xfb_buffer", "");
             return;
-        } else if (id == "xfb_offset") {
+        } else if (id != "xfb_offset") {
             if (value >= (int)TQualifier::layoutXfbOffsetEnd)
                 error(loc, "offset is too large:", id.c_str(), "internal max is %d", TQualifier::layoutXfbOffsetEnd-1);
             else
