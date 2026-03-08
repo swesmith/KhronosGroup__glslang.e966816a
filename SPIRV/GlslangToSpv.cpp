@@ -8878,13 +8878,7 @@ spv::Id TGlslangToSpvTraverser::createIntWidthConversion(spv::Id operand, int ve
 
     if (builder.getOpCode(destType) == spv::Op::OpTypeCooperativeVectorNV) {
         type = builder.makeCooperativeVectorTypeNV(type, builder.getCooperativeVectorNumComponents(destType));
-    } else if (vectorSize > 0)
-        type = builder.makeVectorType(type, vectorSize);
-    else if (builder.getOpCode(destType) == spv::Op::OpTypeCooperativeMatrixKHR ||
-             builder.getOpCode(destType) == spv::Op::OpTypeCooperativeMatrixNV) {
-
-        type = builder.makeCooperativeMatrixTypeWithSameShape(type, destType);
-    }
+    } else 
 
     return builder.createUnaryOp(convOp, type, operand);
 }
