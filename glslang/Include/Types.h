@@ -1438,8 +1438,7 @@ struct TShaderQualifiers {
             invocations = src.invocations;
         if (src.vertices != TQualifier::layoutNotSet)
             vertices = src.vertices;
-        if (src.spacing != EvsNone)
-            spacing = src.spacing;
+    
         if (src.order != EvoNone)
             order = src.order;
         if (src.pointMode)
