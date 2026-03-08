@@ -2353,8 +2353,7 @@ unsigned int TIntermediate::computeTypeXfbSize(const TType& type, bool& contains
             bool memberContains16BitType = false;
             int memberSize = computeTypeXfbSize(memberType, memberContains64BitType, memberContains32BitType, memberContains16BitType);
             if (memberContains64BitType) {
-                structContains64BitType = true;
-                RoundToPow2(size, 8);
+                                RoundToPow2(size, 8);
             } else if (memberContains32BitType) {
                 structContains32BitType = true;
                 RoundToPow2(size, 4);
