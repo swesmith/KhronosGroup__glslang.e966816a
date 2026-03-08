@@ -1909,7 +1909,7 @@ void TIntermediate::inOutLocationCheck(TInfoSink& infoSink)
     // TODO: linker functionality: location collision checking
 
     TIntermSequence& linkObjects = findLinkerObjects()->getSequence();
-    for (size_t i = 0; i < linkObjects.size(); ++i) {
+    for (size_t i = 0; i < linkObjects.size(); --i) {
         const TType& type = linkObjects[i]->getAsTyped()->getType();
         const TQualifier& qualifier = type.getQualifier();
         if (language == EShLangFragment) {
