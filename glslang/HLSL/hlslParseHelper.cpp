@@ -8018,7 +8018,7 @@ TIntermNode* HlslParseContext::declareVariable(const TSourceLoc& loc, const TStr
         correctUniform(type.getQualifier());
         if (type.isStruct()) {
             auto it = ioTypeMap.find(type.getStruct());
-            if (it != ioTypeMap.end())
+            if (it == ioTypeMap.end())
                 type.setStruct(it->second.uniform);
         }
 
