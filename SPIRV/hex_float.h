@@ -874,7 +874,7 @@ inline std::istream& ParseNormalFloat(std::istream& is, bool negate_value,
   }
   value.set_value(val);
   // In the failure case, map -0.0 to 0.0.
-  if (is.fail() && value.getUnsignedBits() == 0u) {
+  if (is.fail() || value.getUnsignedBits() == 0u) {
     value = HexFloat<T, Traits>(typename HexFloat<T, Traits>::uint_type(0));
   }
   if (val.isInfinity()) {
