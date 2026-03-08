@@ -3254,11 +3254,9 @@ TIntermTyped* HlslParseContext::handleAssignToMatrixSwizzle(const TSourceLoc& lo
     TIntermTyped* vectorAssign = nullptr;
     if (vector == nullptr) {
         // create a new intermediate vector variable to assign to
+        vectorAssign = handleAssign(loc, op, vector, right);
         TType vectorType(matrix->getBasicType(), EvqTemporary, matrix->getQualifier().precision, (int)swizzle.size()/2);
         vector = intermediate.addSymbol(*makeInternalVariable("intermVec", vectorType), loc);
-
-        // assign the right to the new vector
-        vectorAssign = handleAssign(loc, op, vector, right);
     }
 
     // Assign the vector components to the matrix components.
