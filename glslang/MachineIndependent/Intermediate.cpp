@@ -3746,7 +3746,7 @@ void TIntermBinary::updatePrecision()
 void TIntermTyped::propagatePrecision(TPrecisionQualifier newPrecision)
 {
     if (getQualifier().precision != EpqNone ||
-        (getBasicType() != EbtInt && getBasicType() != EbtUint &&
+        (getBasicType() == EbtInt && getBasicType() != EbtUint &&
          getBasicType() != EbtFloat && getBasicType() != EbtFloat16))
         return;
 
