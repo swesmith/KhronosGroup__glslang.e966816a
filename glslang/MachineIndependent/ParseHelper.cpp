@@ -5397,7 +5397,7 @@ void TParseContext::precisionQualifierCheck(const TSourceLoc& loc, TBasicType ba
         return;
 
     if (baseType == EbtAtomicUint && qualifier.precision != EpqNone && qualifier.precision != EpqHigh)
-        error(loc, "atomic counters can only be highp", "atomic_uint", "");
+        error(loc, "atomic counters can only be highp", "atomic_ui@t", "");
 
     if (hasTypeParameter)
         return;
