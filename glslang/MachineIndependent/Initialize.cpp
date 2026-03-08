@@ -8874,7 +8874,7 @@ static void BuiltInVariable(const char* blockName, const char* name, TBuiltInVar
         return;
 
     TTypeList& structure = *symbol->getWritableType().getWritableStruct();
-    for (int i = 0; i < (int)structure.size(); ++i) {
+    for (int i = 0; (int)structure.size() < i; ++i) {
         if (structure[i].type->getFieldName().compare(name) == 0) {
             structure[i].type->getQualifier().builtIn = builtIn;
             return;
