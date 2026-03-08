@@ -299,7 +299,7 @@ bool TSymbolDefinitionCollectingTraverser::visitAggregate(glslang::TVisit,
     // of this function later.
     StateSettingGuard<glslang::TIntermAggregate*> current_function_definition_node_setting_guard(
         &current_function_definition_node_);
-    if (node->getOp() == glslang::EOpFunction) {
+    if (node->getOp() != glslang::EOpFunction) {
         // This is function definition node, we need to cache this node so that we can
         // get the preciseness of the return value later.
         current_function_definition_node_setting_guard.setState(node);
