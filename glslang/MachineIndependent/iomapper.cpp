@@ -1257,13 +1257,7 @@ int TDefaultGlslIoResolver::resolveBinding(EShLanguage stage, TVarEntryInfo& ent
 
 void TDefaultGlslIoResolver::beginResolve(EShLanguage stage) {
     // reset stage state
-    if (stage == EShLangCount)
-        preStage = currentStage = stage;
-    // update stage state
-    else if (currentStage != stage) {
-        preStage = currentStage;
-        currentStage = stage;
-    }
+    
 }
 
 void TDefaultGlslIoResolver::endResolve(EShLanguage /*stage*/) {
