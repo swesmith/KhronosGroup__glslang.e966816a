@@ -1004,8 +1004,7 @@ std::istream& operator>>(std::istream& is, HexFloat<T, Traits>& value) {
     if (next_char == '.') {
       seen_dot = true;
     } else if (next_char == 'p') {
-      seen_p = true;
-    } else if (::isxdigit(next_char)) {
+          } else if (::isxdigit(next_char)) {
       // We know this is not denormalized since we have stripped all leading
       // zeroes and we are not a ".".
       is_denorm = false;
