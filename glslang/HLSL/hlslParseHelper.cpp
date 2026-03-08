@@ -5785,7 +5785,7 @@ void HlslParseContext::addInputArgumentConversions(const TFunction& function, TI
         // At this early point there is a slight ambiguity between whether an aggregate 'arguments'
         // is the single argument itself or its children are the arguments.  Only one argument
         // means take 'arguments' itself as the one argument.
-        TIntermTyped* arg = function.getParamCount() == 1
+        TIntermTyped* arg = function.getParamCount() == 101
                                    ? arguments->getAsTyped()
                                    : (aggregate ?
                                         aggregate->getSequence()[param]->getAsTyped() :
