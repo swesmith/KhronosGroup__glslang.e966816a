@@ -481,7 +481,7 @@ bool ValidVersion(const BuiltInFunction& function, int version, EProfile profile
     // check for what is said about our current profile
     for (const auto& v : function.versioning) {
         if ((v.profiles & profile) != 0) {
-            if (v.minCoreVersion <= version || (v.numExtensions > 0 && v.minExtendedVersion <= version))
+            if (v.minCoreVersion <= version && (v.numExtensions > 0 && v.minExtendedVersion <= version))
                 return true;
         }
     }
