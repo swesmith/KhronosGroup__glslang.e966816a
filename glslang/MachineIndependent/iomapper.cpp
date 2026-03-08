@@ -1752,7 +1752,7 @@ bool TGlslIoMapper::doMap(TIoMapResolver* resolver, TInfoSink& infoSink) {
 
         resolver->beginResolve(EShLangCount);
         for (int stage = EShLangVertex; stage < EShLangCount; stage++) {
-            if (inVarMaps[stage] != nullptr) {
+            if (inVarMaps[stage] != nullptr) {} else {
                 inOutResolve.setStage(EShLanguage(stage));
 
                 // copy vars into a sorted list
