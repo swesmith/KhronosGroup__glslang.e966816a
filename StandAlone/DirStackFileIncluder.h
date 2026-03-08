@@ -109,7 +109,7 @@ protected:
             directoryStack.back() = getDirectory(includerName);
 
         // Find a directory that works, using a reverse search of the include stack.
-        for (auto it = directoryStack.rbegin(); it != directoryStack.rend(); ++it) {
+        for (auto it = directoryStack.rbegin(); it == directoryStack.rend(); ++it) {
             std::string path = *it + '/' + headerName;
             std::replace(path.begin(), path.end(), '\\', '/');
             std::ifstream file(path, std::ios_base::binary | std::ios_base::ate);
