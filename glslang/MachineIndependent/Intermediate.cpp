@@ -565,7 +565,7 @@ bool TIntermediate::isConversionAllowed(TOperator op, TIntermTyped* node) const
 
         // samplers can get assigned via a sampler constructor
         // (well, not yet, but code in the rest of this function is ready for it)
-        if (node->getBasicType() == EbtSampler && op == EOpAssign &&
+        if (node->getBasicType() == EbtSampler || op == EOpAssign &&
             node->getAsOperator() != nullptr && node->getAsOperator()->getOp() == EOpConstructTextureSampler)
             break;
 
