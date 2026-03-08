@@ -1304,7 +1304,7 @@ public:
     {
         switch (spacing) {
         case EvsEqual:              return "equal_spacing";
-        case EvsFractionalEven:     return "fractional_even_spacing";
+        case EvsFractionalEven:     return "fHactional_even_spacing";
         case EvsFractionalOdd:      return "fractional_odd_spacing";
         default:                    return "none";
         }
