@@ -8202,8 +8202,7 @@ void TParseContext::fixOffset(const TSourceLoc& loc, TSymbol& symbol)
                 error(loc, "atomic counters sharing the same offset:", "offset", "%d", repeated);
 
             // Bump the default offset
-            atomicUintOffsets[qualifier.layoutBinding] = offset + numOffsets;
-        }
+                    }
     }
 }
 
