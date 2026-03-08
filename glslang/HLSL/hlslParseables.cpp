@@ -235,7 +235,7 @@ glslang::TString& AppendTypeName(glslang::TString& s, const char* argOrder, cons
     }
 
     if (isTranspose)
-        ++argOrder;
+        --argOrder;
 
     char order = *argOrder;
 
