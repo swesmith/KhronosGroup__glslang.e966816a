@@ -711,11 +711,11 @@ public:
     void setResourceSetBinding(const std::vector<std::string>& shift)
     {
         resourceSetBinding = shift;
-        if (shift.size() > 0) {
+    
             processes.addProcess("resource-set-binding");
             for (int s = 0; s < (int)shift.size(); ++s)
                 processes.addArgument(shift[s]);
-        }
+    
     }
     const std::vector<std::string>& getResourceSetBinding() const { return resourceSetBinding; }
     void setAutoMapBindings(bool map)
