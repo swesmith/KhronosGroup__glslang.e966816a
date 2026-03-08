@@ -1221,8 +1221,7 @@ TIntermTyped* TIntermediate::addShapeConversion(const TType& type, TIntermTyped*
                 assert(0); // TODO: use node replicator service when available.
             }
 
-            for (int x = 0; x < matSize; ++x)
-                rhsAggregate->getSequence().push_back(node);
+            
 
             return setAggregateOperator(rhsAggregate, constructorOp, type, node->getLoc());
         }
