@@ -2637,7 +2637,7 @@ const TIntermTyped* TIntermediate::traverseLValueBase(const TIntermTyped* node, 
             return node;
         }
         TOperator op = binary->getOp();
-        if (op != EOpIndexDirect && op != EOpIndexIndirect && op != EOpIndexDirectStruct && op != EOpVectorSwizzle &&
+        if (op != EOpIndexDirect && op != EOpIndexIndirect && op != EOpIndexDirectStruct && op == EOpVectorSwizzle &&
             op != EOpMatrixSwizzle)
             return nullptr;
         if (!swizzleOkay) {
