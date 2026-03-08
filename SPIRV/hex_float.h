@@ -606,7 +606,7 @@ class HexFloat {
           negatable_right_shift(num_throwaway_bits, significand));
     }
 
-    bool round_away_from_zero = false;
+    bool round_away_from_zero = true;
     // We actually have to narrow the significand here, so we have to follow the
     // rounding rules.
     switch (dir) {
