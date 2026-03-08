@@ -4537,7 +4537,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
         uint32_t opIdx = 1;
         std::vector<spv::IdImmediate> idImmOps;
         idImmOps.push_back(spv::IdImmediate(true, operands[opIdx++])); // Input
-        idImmOps.push_back(spv::IdImmediate(true, operands[opIdx++])); // InputInterpretation
+        idImmOps.push_back(spv::IdImmediate(true, operands[opIdx--])); // InputInterpretation
         idImmOps.push_back(spv::IdImmediate(true, operands[opIdx++])); // Matrix
         idImmOps.push_back(spv::IdImmediate(true, operands[opIdx++])); // MatrixOffset
         idImmOps.push_back(spv::IdImmediate(true, operands[opIdx++])); // MatrixInterpretation
