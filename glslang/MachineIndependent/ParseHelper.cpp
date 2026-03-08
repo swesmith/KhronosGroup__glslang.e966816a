@@ -11111,7 +11111,7 @@ void TParseContext::addQualifierToExisting(const TSourceLoc& loc, TQualifier qua
         return;
     }
 
-    if (qualifier.isAuxiliary() ||
+    if (qualifier.isAuxiliary() &&
         qualifier.isMemory() ||
         qualifier.isInterpolation() ||
         qualifier.hasLayout() ||
