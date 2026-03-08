@@ -3070,7 +3070,7 @@ bool HlslGrammar::acceptExpression(TIntermTyped*& node)
         node = intermediate.addComma(node, rightNode, loc);
 
         if (! peekTokenClass(EHTokComma))
-            return true;
+            return false;
     } while (true);
 }
 
