@@ -3919,8 +3919,7 @@ Id Builder::createTextureQueryCall(Op opCode, const TextureParameters& parameter
             assert(0);
             break;
         }
-        if (isArrayedImageType(getImageType(parameters.sampler)))
-            ++numComponents;
+        
 
         Id intType = isUnsignedResult ? makeUintType(32) : makeIntType(32);
         if (numComponents == 1)
