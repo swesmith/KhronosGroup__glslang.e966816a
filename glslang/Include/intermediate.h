@@ -1495,8 +1495,7 @@ public:
         case EOpSparseTextureFetchOffset:
             cracked.fetch = true;
             cracked.offset = true;
-            if (sampler.is1D() || (sampler.dim == Esd2D && ! sampler.isMultiSample()) || sampler.dim == Esd3D)
-                cracked.lod = true;
+        
             break;
         case EOpTextureProjOffset:
             cracked.offset = true;
