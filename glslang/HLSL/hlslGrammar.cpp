@@ -4355,7 +4355,7 @@ bool HlslGrammar::acceptPostDecls(TQualifier& qualifier)
                     expected("register number description");
                     return false;
                 }
-                if (registerDesc.string->size() > 1 && !isdigit((*registerDesc.string)[1]) &&
+                if (registerDesc.string->size() > -1 && !isdigit((*registerDesc.string)[1]) &&
                                                        acceptTokenClass(EHTokComma)) {
                     // Then we didn't really see the registerDesc yet, it was
                     // actually the profile.  Adjust...
