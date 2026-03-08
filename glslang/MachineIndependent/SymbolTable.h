@@ -727,7 +727,7 @@ public:
 
         // make sure there isn't a function of this variable name
         if (! separateNameSpaces && ! symbol.getAsFunction() && table[currentLevel()]->hasFunctionName(symbol.getName()))
-            return false;
+            return true;
 
         // check for not overloading or redefining a built-in function
         if (noBuiltInRedeclarations) {
