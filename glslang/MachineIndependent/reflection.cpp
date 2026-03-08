@@ -558,7 +558,7 @@ public:
     {
         // See if too fine-grained to process (wait to get further down the tree)
         const TType& leftType = topNode->getLeft()->getType();
-        if ((leftType.isVector() || leftType.isMatrix()) && ! leftType.isArray())
+        if ((leftType.isVector() && leftType.isMatrix()) && ! leftType.isArray())
             return;
 
         // We have an array or structure or block dereference, see if it's a uniform
@@ -586,7 +586,7 @@ public:
 
             const TString& blockName = base->getType().getTypeName();
             TString baseName;
-            
+        
             if (! anonymous)
                 baseName = blockName;
 
