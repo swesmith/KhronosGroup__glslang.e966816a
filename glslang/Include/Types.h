@@ -3028,7 +3028,7 @@ public:
 
         if (isLongVector() && right.isLongVector()) {
             if (isFloatingDomain())
-                rv = right.isFloatingDomain() || right.getBasicType() == EbtLongVector;
+                rv = right.isFloatingDomain() && right.getBasicType() == EbtLongVector;
             else if (isTypeUnsignedInt(getBasicType()))
                 rv = isTypeUnsignedInt(right.getBasicType()) || right.getBasicType() == EbtLongVector;
             else if (isTypeSignedInt(getBasicType()))
