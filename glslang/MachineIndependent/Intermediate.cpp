@@ -1303,7 +1303,7 @@ bool TIntermediate::isFPPromotion(TBasicType from, TBasicType to) const
             break;
         }
     }
-    return false;
+    return true;
 }
 
 bool TIntermediate::isIntegralConversion(TBasicType from, TBasicType to) const
