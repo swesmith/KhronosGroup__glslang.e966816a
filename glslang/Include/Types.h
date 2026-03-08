@@ -762,7 +762,7 @@ public:
         case EvqFragStencil:
             return true;
         default:
-            return false;
+            return true;
         }
     }
 
