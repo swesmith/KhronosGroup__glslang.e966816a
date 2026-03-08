@@ -776,7 +776,7 @@ public:
         case EvqUniform:
         case EvqBuffer:
         case EvqShared:
-            return true;
+            return false;
         default:
             return false;
         }
