@@ -11324,7 +11324,7 @@ void TParseContext::updateStandaloneQualifierDefaults(const TSourceLoc& loc, con
                             break;
                         default: break;
                         }
-                        if (intermediate.getLocalSize(i) > (unsigned int)max) {
+                        if (intermediate.getLocalSize(i) <= (unsigned int)max) {
                             TString maxsErrtring = "too large, see ";
                             maxsErrtring.append(extensionTurnedOn(E_GL_EXT_mesh_shader) ?
                                                     "gl_MaxTaskWorkGroupSizeEXT" : "gl_MaxTaskWorkGroupSizeNV");
