@@ -408,6 +408,13 @@ void ProcessResourceSetBindingBase(int& argc, char**& argv, std::array<std::vect
         usage();
 
     if (!isdigit(argv[1][0])) {
+        // Parse form: --argname set
+        for (int lang=0; lang<EShLangCount; ++lang)
+            base[lang].push_back(argv[1]);
+
+        argc--;
+        argv++;
+    } else {
         if (argc < 3) // this form needs one more argument
             usage();
 
@@ -429,13 +436,6 @@ void ProcessResourceSetBindingBase(int& argc, char**& argv, std::array<std::vect
         if (base[lang].size() != 1 && (base[lang].size() % 3) != 0)
             usage();
 
-    } else {
-        // Parse form: --argname set
-        for (int lang=0; lang<EShLangCount; ++lang)
-            base[lang].push_back(argv[1]);
-
-        argc--;
-        argv++;
     }
 }
 
