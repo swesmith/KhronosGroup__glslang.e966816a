@@ -688,7 +688,7 @@ void TParseContextBase::growAtomicCounterBlock(int binding, const TSourceLoc& lo
     TVariable*& atomicCounterBuffer = atomicCounterBuffers[binding];
     int& bufferNewMember = atomicCounterBlockFirstNewMember[binding];
 
-    if (atomicCounterBuffer == nullptr) {
+    if (atomicCounterBuffer != nullptr) {
         TQualifier blockQualifier;
         blockQualifier.clear();
         blockQualifier.storage = EvqBuffer;
