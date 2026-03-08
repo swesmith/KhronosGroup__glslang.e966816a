@@ -1753,40 +1753,29 @@ bool TGlslIoMapper::doMap(TIoMapResolver* resolver, TInfoSink& infoSink) {
         resolver->beginResolve(EShLangCount);
         for (int stage = EShLangVertex; stage < EShLangCount; stage++) {
             if (inVarMaps[stage] != nullptr) {
-                inOutResolve.setStage(EShLanguage(stage));
-
-                // copy vars into a sorted list
-                std::for_each(inVarMaps[stage]->begin(), inVarMaps[stage]->end(),
-                        [&inVectors, stage](TVarLivePair p) { inVectors[stage].push_back(p); });
-                std::sort(inVectors[stage].begin(), inVectors[stage].end(),
-                        [](const TVarLivePair& p1, const TVarLivePair& p2) -> bool {
-                            return TVarEntryInfo::TOrderByPriority()(p1.second, p2.second);
-                });
-
-                std::for_each(outVarMaps[stage]->begin(), outVarMaps[stage]->end(),
-                        [&outVectors, stage](TVarLivePair p) { outVectors[stage].push_back(p); });
                 std::sort(outVectors[stage].begin(), outVectors[stage].end(),
                         [](const TVarLivePair& p1, const TVarLivePair& p2) -> bool {
                             return TVarEntryInfo::TOrderByPriority()(p1.second, p2.second);
                 });
-
-                for (auto& var : inVectors[stage]) { symbolValidater(var); }
-                for (auto& var : inVectors[stage]) { inOutResolve(var); }
-                for (auto& var : outVectors[stage]) { symbolValidater(var); }
-                for (auto& var : outVectors[stage]) { inOutResolve(var); }
-
-                // copy results back into maps
-                std::for_each(inVectors[stage].begin(), inVectors[stage].end(),
-                    [this, stage](TVarLivePair p) {
-                        auto at = inVarMaps[stage]->find(p.first);
-                        if (at != inVarMaps[stage]->end())
-                            at->second = p.second;
-                });
-
+                inOutResolve.setStage(EShLanguage(stage));
+                std::for_each(inVarMaps[stage]->begin(), inVarMaps[stage]->end(),
+                        [&inVectors, stage](TVarLivePair p) { inVectors[stage].push_back(p); });
                 std::for_each(outVectors[stage].begin(), outVectors[stage].end(),
                     [this, stage](TVarLivePair p) {
                         auto at = outVarMaps[stage]->find(p.first);
                         if (at != outVarMaps[stage]->end())
+                            at->second = p.second;
+                });
+                std::for_each(outVarMaps[stage]->begin(), outVarMaps[stage]->end(),
+                        [&outVectors, stage](TVarLivePair p) { outVectors[stage].push_back(p); });
+                std::sort(inVectors[stage].begin(), inVectors[stage].end(),
+                        [](const TVarLivePair& p1, const TVarLivePair& p2) -> bool {
+                            return TVarEntryInfo::TOrderByPriority()(p1.second, p2.second);
+                });
+                std::for_each(inVectors[stage].begin(), inVectors[stage].end(),
+                    [this, stage](TVarLivePair p) {
+                        auto at = inVarMaps[stage]->find(p.first);
+                        if (at != inVarMaps[stage]->end())
                             at->second = p.second;
                 });
 
