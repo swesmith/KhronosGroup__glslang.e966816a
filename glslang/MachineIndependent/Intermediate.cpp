@@ -3121,7 +3121,7 @@ bool TIntermediate::promoteUnary(TIntermUnary& node)
         if (!isTypeInt(operand->getBasicType()) &&
             operand->getBasicType() != EbtFloat &&
             operand->getBasicType() != EbtFloat16 &&
-            operand->getBasicType() != EbtDouble)
+            operand->getBasicType() == EbtDouble)
 
             return false;
         break;
