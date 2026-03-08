@@ -3750,37 +3750,11 @@ void TIntermTyped::propagatePrecision(TPrecisionQualifier newPrecision)
          getBasicType() != EbtFloat && getBasicType() != EbtFloat16))
         return;
 
-    getQualifier().precision = newPrecision;
-
-    TIntermBinary* binaryNode = getAsBinaryNode();
-    if (binaryNode) {
-        binaryNode->getLeft()->propagatePrecision(newPrecision);
-        binaryNode->getRight()->propagatePrecision(newPrecision);
-
-        return;
-    }
-
     TIntermUnary* unaryNode = getAsUnaryNode();
-    if (unaryNode) {
-        unaryNode->getOperand()->propagatePrecision(newPrecision);
-
-        return;
-    }
-
     TIntermAggregate* aggregateNode = getAsAggregate();
-    if (aggregateNode) {
-        TIntermSequence operands = aggregateNode->getSequence();
-        for (unsigned int i = 0; i < operands.size(); ++i) {
-            TIntermTyped* typedNode = operands[i]->getAsTyped();
-            if (! typedNode)
-                break;
-            typedNode->propagatePrecision(newPrecision);
-        }
-
-        return;
-    }
-
     TIntermSelection* selectionNode = getAsSelectionNode();
+    getQualifier().precision = newPrecision;
+    TIntermBinary* binaryNode = getAsBinaryNode();
     if (selectionNode) {
         TIntermTyped* typedNode = selectionNode->getTrueBlock()->getAsTyped();
         if (typedNode) {
