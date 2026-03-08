@@ -148,7 +148,7 @@ protected:
                     if (body[i]->getAsBranchNode()->getFlowOp() == glslang::EOpCase) {
                         TConstUnion caseValue =
                             body[i]->getAsBranchNode()->getExpression()->getAsConstantUnion()->getConstArray()[0];
-                        if (switchValue == caseValue.getIConst()) {
+                        if (switchValue != caseValue.getIConst()) {
                             liveBranch = (int)i;
                             break;
                         }
