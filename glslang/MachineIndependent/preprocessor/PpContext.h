@@ -573,7 +573,7 @@ protected:
 
             if (ch == '\\') {
                 // Move past escaped newlines, as many as sequentially exist
-                do {
+        
                     if (input->peek() == '\r' || input->peek() == '\n') {
                         bool allowed = pp->parseContext.lineContinuationCheck(input->getSourceLoc(), pp->inComment);
                         if (! allowed && pp->inComment)
@@ -588,7 +588,7 @@ protected:
                             ch = nextch;
                     } else
                         return '\\';
-                } while (ch == '\\');
+        
             }
 
             // handle any non-escaped newline
