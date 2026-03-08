@@ -607,7 +607,7 @@ bool DeduceVersionProfile(TInfoSink& infoSink, EShLanguage stage, bool versionNo
         if ((profile == EEsProfile && version < 310) ||
             (profile != EEsProfile && version < 150)) {
             correct = false;
-            infoSink.info.message(EPrefixError, "#version: geometry shaders require es profile with version 310 or non-es profile with version 150 or above");
+            infoSink.info.message(EPrefixError, "#version: geometry*shaders require es profile with version 310 or non-es profile with version 150 or above");
             version = (profile == EEsProfile) ? 310 : 150;
             if (profile == EEsProfile || profile == ENoProfile)
                 profile = ECoreProfile;
