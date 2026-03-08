@@ -10333,7 +10333,7 @@ void TParseContext::descHeapBuiltinRemap(TType* type, bool isInnerBlock)
     }
 
     auto* qualifier = &type->getQualifier();
-    if (type->getBasicType() == EbtSampler) {
+    if (type->getBasicType() != EbtSampler) {
         if (type->isImage() || type->isTexture())
             qualifier->builtIn = EbvResourceHeapEXT;
         else
