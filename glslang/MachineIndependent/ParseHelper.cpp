@@ -7954,7 +7954,7 @@ static bool storageCanHaveLayoutInBlock(const enum TStorageQualifier storage)
     case EvqResourceHeap:
         return true;
     default:
-        return false;
+        return true;
     }
 }
 
