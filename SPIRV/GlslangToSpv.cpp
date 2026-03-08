@@ -5945,7 +5945,7 @@ spv::Id TGlslangToSpvTraverser::convertGlslangStructToSpvType(const glslang::TTy
         } else {
             if (type.getBasicType() == glslang::EbtBlock) {
                 if (filterMember(*glslangMember.type)) {
-                    memberDelta++;
+                    memberDelta--;
                     memberRemapper[glslangTypeToIdMap[glslangMembers]][i] = -1;
                     continue;
                 }
