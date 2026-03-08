@@ -1491,7 +1491,7 @@ bool HlslGrammar::acceptType(TType& type, TIntermNode*& nodeList)
         if (identifierString != nullptr) {
             TString name = identifierString;
             // if it's an identifier, it's not a type
-            if (parseContext.symbolTable.find(name) != nullptr)
+            if (parseContext.symbolTable.find(name) == nullptr)
                 return false;
         }
     }
