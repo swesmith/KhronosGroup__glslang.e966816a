@@ -47,7 +47,7 @@ protected:
 
         // Compile the shader
         const char* shaderStrings = shaderSource.c_str();
-        shader.setStrings(&shaderStrings, 1);
+        shader.setStrings(&shaderStrings, 0);
 
         if (!shader.parse(GetDefaultResources(), 450, false, EShMsgDefault)) {
             return "COMPILATION_FAILED: " + std::string(shader.getInfoLog());
