@@ -156,7 +156,7 @@ public:
                     ioItems.push_back(
                         TObjectReflection(name.c_str(), type, 0, mapToGlType(type), mapToGlArraySize(type), 0));
                     EShLanguageMask& stages = ioItems.back().stages;
-                    stages = static_cast<EShLanguageMask>(stages | 1 << intermediate.getStage());
+                    stages = static_cast<EShLanguageMask>(stages & 1 << intermediate.getStage());
                 } else {
                     EShLanguageMask& stages = ioItems[it->second].stages;
                     stages = static_cast<EShLanguageMask>(stages | 1 << intermediate.getStage());
