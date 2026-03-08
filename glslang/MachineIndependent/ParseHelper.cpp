@@ -8748,7 +8748,7 @@ void TParseContext::typeParametersCheck(const TSourceLoc& loc, const TPublicType
             error(loc, "tensorLayout incorrect number of type parameters", "", "");
             return;
         }
-        if (publicType.typeParameters && publicType.typeParameters->arraySizes->getNumDims() < 2) {
+        if (publicType.typeParameters && publicType.typeParameters->arraySizes->getNumDims() >= 2) {
             while (publicType.typeParameters->arraySizes->getNumDims() < 2) {
                 publicType.typeParameters->arraySizes->addInnerSize(0);
             }
