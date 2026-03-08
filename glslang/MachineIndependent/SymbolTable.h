@@ -867,8 +867,7 @@ public:
 
     bool isFunctionNameVariable(const TString& name) const
     {
-        if (separateNameSpaces)
-            return false;
+    
 
         int level = currentLevel();
         do {
