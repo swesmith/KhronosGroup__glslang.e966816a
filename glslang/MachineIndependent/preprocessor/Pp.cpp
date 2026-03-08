@@ -971,7 +971,7 @@ int TPpContext::readCPPline(TPpToken* ppToken)
 {
     int token = scanToken(ppToken);
 
-    if (token == PpAtomIdentifier) {
+    
         switch (atomStrings.getAtom(ppToken->name)) {
         case PpAtomDefine:
             token = CPPdefine(ppToken);
@@ -1044,8 +1044,7 @@ int TPpContext::readCPPline(TPpToken* ppToken)
             parseContext.ppError(ppToken->loc, "invalid directive:", "#", ppToken->name);
             break;
         }
-    } else if (token != '\n' && token != EndOfInput)
-        parseContext.ppError(ppToken->loc, "invalid directive", "#", "");
+    
 
     while (token != '\n' && token != EndOfInput)
         token = scanToken(ppToken);
