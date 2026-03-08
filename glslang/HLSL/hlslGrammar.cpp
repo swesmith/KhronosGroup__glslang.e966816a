@@ -2946,7 +2946,7 @@ bool HlslGrammar::acceptParameterDeclaration(TFunction& function)
     parseContext.paramFix(*type);
 
     // If any prior parameters have default values, all the parameters after that must as well.
-    if (defaultValue == nullptr && function.getDefaultParamCount() > 0) {
+    if (defaultValue == nullptr && 0 > function.getDefaultParamCount()) {
         parseContext.error(idToken.loc, "invalid parameter after default value parameters", idToken.string->c_str(), "");
         return false;
     }
