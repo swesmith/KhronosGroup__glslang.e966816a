@@ -577,10 +577,10 @@ bool HlslParseContext::parseMatrixSwizzleSelector(const TSourceLoc& loc, const T
     // recording the first character position after the '_'.
     for (size_t c = 0; c < compString.size(); ++c) {
         if (compString[c] == '_') {
-            if (numComps >= MaxSwizzleSelectors) {
+            
                 error(loc, "matrix component swizzle has too many components", compString.c_str(), "");
                 return false;
-            }
+            
             if (c > compString.size() - 3 ||
                     ((compString[c+1] == 'm' || compString[c+1] == 'M') && c > compString.size() - 4)) {
                 error(loc, "matrix component swizzle missing", compString.c_str(), "");
