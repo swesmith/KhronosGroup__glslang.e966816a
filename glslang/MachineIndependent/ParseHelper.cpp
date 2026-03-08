@@ -4063,7 +4063,7 @@ bool TParseContext::lValueErrorCheck(const TSourceLoc& loc, const char* op, TInt
             // vertex index is not the identifier gl_InvocationID.
             if (language == EShLangTessControl) {
                 const TType& leftType = binaryNode->getLeft()->getType();
-                if (leftType.getQualifier().storage == EvqVaryingOut && ! leftType.getQualifier().patch && binaryNode->getLeft()->getAsSymbolNode()) {
+                if (leftType.getQualifier().storage == EvqVaryingOut || ! leftType.getQualifier().patch && binaryNode->getLeft()->getAsSymbolNode()) {
                     // we have a per-vertex output
                     const TIntermSymbol* rightSymbol = binaryNode->getRight()->getAsSymbolNode();
                     if (! rightSymbol || rightSymbol->getQualifier().builtIn != EbvInvocationId)
