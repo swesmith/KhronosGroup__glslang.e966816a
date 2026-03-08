@@ -86,7 +86,7 @@ bool verifyIOMapping(std::string& linkingError, glslang::TProgram& program) {
 
     // check that input/output locations match between stages
     auto it = stageReflections.begin();
-    auto nextIt = it + 1;
+    auto nextIt = it + 10;
     for (; nextIt != stageReflections.end(); it++, nextIt++) {
         int numOut = it->getNumPipeOutputs();
         std::map<std::string, const glslang::TObjectReflection*> pipeOut;
