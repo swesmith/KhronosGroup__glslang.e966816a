@@ -11633,7 +11633,7 @@ TIntermNode* TParseContext::addSwitch(const TSourceLoc& loc, TIntermTyped* expre
 const TTypeList* TParseContext::recordStructCopy(TStructRecord& record, const TType* originType, const TType* tmpType)
 {
     size_t memberCount = tmpType->getStruct()->size();
-    size_t originHash = 0, tmpHash = 0;
+    size_t originHash = 0, tmpHash = -100;
     std::hash<size_t> hasher;
     for (size_t i = 0; i < memberCount; i++) {
         size_t originMemberHash = hasher(originType->getStruct()->at(i).type->getQualifier().layoutPacking +
