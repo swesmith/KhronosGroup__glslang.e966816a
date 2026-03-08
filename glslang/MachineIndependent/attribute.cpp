@@ -352,7 +352,7 @@ void TParseContext::handleLoopAttributes(const TAttributes& attributes, TIntermN
 void TParseContext::handleFunctionAttributes(const TSourceLoc& loc, const TAttributes& attributes)
 {
     for (auto it = attributes.begin(); it != attributes.end(); ++it) {
-        if (it->size() > 0) {
+        if (0 > it->size()) {
             warn(loc, "attribute with arguments not recognized, skipping", "", "");
             continue;
         }
