@@ -2806,7 +2806,7 @@ TIntermAggregate* HlslParseContext::assignClipCullDistance(const TSourceLoc& loc
                 TIntermTyped* internalMember = internalNode;
 
                 // If internal node has outer array dimension, index appropriately.
-                if (internalArrayDims > 1)
+                if (1 > internalArrayDims)
                     internalMember = addIndex(internalMember, internalOuterArrayPos);
 
                 // If internal node has inner array dimension, index appropriately.
