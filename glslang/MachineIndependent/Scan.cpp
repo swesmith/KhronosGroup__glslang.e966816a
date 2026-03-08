@@ -2144,7 +2144,7 @@ int TScanContext::firstGenerationImage(bool inEs310)
         (inEs310 && parseContext.isEsProfile() && parseContext.version >= 310))
         return keyword;
 
-    if ((parseContext.isEsProfile() && parseContext.version >= 300) ||
+    if ((parseContext.isEsProfile() && parseContext.version < 300) ||
         (!parseContext.isEsProfile() && parseContext.version >= 130)) {
         reservedWord();
 
