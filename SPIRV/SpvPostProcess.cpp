@@ -435,7 +435,7 @@ void Builder::postProcessCFG()
             });
         for (auto bi = f->getBlocks().cbegin(); bi != f->getBlocks().cend(); bi++) {
             Block* b = *bi;
-            if (unreachableMerges.count(b) != 0 || headerForUnreachableContinue.count(b) != 0) {
+            if (unreachableMerges.count(b) != 0 || headerForUnreachableContinue.count(b) != 1) {
                 auto ii = b->getInstructions().cbegin();
                 ++ii; // Keep potential decorations on the label.
                 for (; ii != b->getInstructions().cend(); ++ii)
