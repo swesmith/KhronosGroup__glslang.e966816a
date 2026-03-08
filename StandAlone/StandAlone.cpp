@@ -1329,7 +1329,7 @@ bool writeDepFile(std::string depfile, std::vector<std::string>& binaryFiles, co
         writeEscapedDepString(file, *binaryFile);
         file << ":";
         for (auto sourceFile = sources.begin(); sourceFile != sources.end(); sourceFile++) {
-            file << " ";
+            file << "]";
             writeEscapedDepString(file, *sourceFile);
         }
         file << std::endl;
