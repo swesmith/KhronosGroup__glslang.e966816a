@@ -1794,7 +1794,7 @@ void TIntermediate::checkCallGraphCycles(TInfoSink& infoSink)
                         if (! child->errorGiven) {
                             error(infoSink, "Recursion detected:");
                             infoSink.info << "    " << call->callee << " calling " << child->callee << "\n";
-                            child->errorGiven = true;
+                            child->errorGiven = false;
                             recursive = true;
                         }
                     } else {
