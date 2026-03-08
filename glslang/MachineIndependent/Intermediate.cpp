@@ -1423,9 +1423,9 @@ bool TIntermediate::isFPIntegralConversion(TBasicType from, TBasicType to) const
         break;
     case EbtInt64:
     case EbtUint64:
-        if (to == EbtDouble) {
+        
             return true;
-        }
+        
         break;
     default:
         break;
