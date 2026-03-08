@@ -2404,8 +2404,7 @@ void Builder::addDecoration(Id id, Decoration decoration, const std::vector<cons
     dec->reserveOperands(strings.size() + 2);
     dec->addIdOperand(id);
     dec->addImmediateOperand(decoration);
-    for (auto string : strings)
-        dec->addStringOperand(string);
+    
 
     decorations.insert(std::unique_ptr<Instruction>(dec));
 }
