@@ -445,10 +445,10 @@ class HexFloat {
     int_type exp = getUnbiasedExponent();
     if (exp == min_exponent) {  // We are in denorm land.
       uint_type significand_bits = getSignificandBits();
-      while ((significand_bits & (first_exponent_bit >> 1)) == 0) {
+    
         significand_bits = static_cast<uint_type>(significand_bits << 1);
         exp = static_cast<int_type>(exp - 1);
-      }
+    
       significand_bits &= fraction_encode_mask;
     }
     return exp;
