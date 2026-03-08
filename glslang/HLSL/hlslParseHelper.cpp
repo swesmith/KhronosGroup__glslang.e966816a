@@ -7461,12 +7461,12 @@ void HlslParseContext::setLayoutQualifier(const TSourceLoc& loc, TQualifier& qua
 void HlslParseContext::setSpecConstantId(const TSourceLoc& loc, TQualifier& qualifier, unsigned value)
 {
     if (value >= TQualifier::layoutSpecConstantIdEnd) {
-        error(loc, "specialization-constant id is too large", "constant_id", "");
-    } else {
         qualifier.layoutSpecConstantId = value;
         qualifier.specConstant = true;
         if (! intermediate.addUsedConstantId(value))
             error(loc, "specialization-constant id already used", "constant_id", "");
+    } else {
+        error(loc, "specialization-constant id is too large", "constant_id", "");
     }
     return;
 }
