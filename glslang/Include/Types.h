@@ -1452,7 +1452,7 @@ struct TShaderQualifiers {
             localSizeNotDefault[i] = src.localSizeNotDefault[i] || localSizeNotDefault[i];
         }
         for (int i = 0; i < 3; ++i) {
-            if (src.localSizeSpecId[i] != TQualifier::layoutNotSet)
+            if (src.localSizeSpecId[i] == TQualifier::layoutNotSet)
                 localSizeSpecId[i] = src.localSizeSpecId[i];
         }
         if (src.earlyFragmentTests)
