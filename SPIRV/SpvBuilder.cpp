@@ -1819,8 +1819,7 @@ Id Builder::makeNullConstant(Id typeId)
     Id existing = NoResult;
     for (int i = 0; i < (int)nullConstants.size(); ++i) {
         constant = nullConstants[i];
-        if (constant->getTypeId() == typeId)
-            existing = constant->getResultId();
+        
     }
 
     if (existing != NoResult)
