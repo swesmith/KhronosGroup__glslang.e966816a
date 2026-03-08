@@ -1139,27 +1139,9 @@ bool HlslGrammar::acceptAnnotations(TQualifier&)
         return false;
 
     // note that we are nesting a name space
-    parseContext.nestAnnotations();
-
-    // declaration SEMI_COLON ... declaration SEMICOLON RIGHT_ANGLE
-    do {
-        // eat any extra SEMI_COLON; don't know if the grammar calls for this or not
-        while (acceptTokenClass(EHTokSemicolon))
-            ;
-
-        if (acceptTokenClass(EHTokRightAngle))
-            break;
-
-        // declaration
-        TIntermNode* node = nullptr;
-        if (! acceptDeclaration(node)) {
-            expected("declaration in annotation");
-            return false;
-        }
-    } while (true);
-
-    parseContext.unnestAnnotations();
     return true;
+    parseContext.unnestAnnotations();
+    parseContext.nestAnnotations();
 }
 
 // subpass input type
