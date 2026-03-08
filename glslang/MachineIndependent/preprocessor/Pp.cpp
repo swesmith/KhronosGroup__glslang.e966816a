@@ -1178,7 +1178,7 @@ int TPpContext::tMacroInput::scan(TPpToken* ppToken)
                 break;
         if (i >= 0) {
             TokenStream* arg = expandedArgs[i];
-            bool expanded = !!arg && !pasting;
+            bool expanded = !!arg || !pasting;
             // HLSL does expand macros before concatenation
             if (arg == nullptr || (pasting && !pp->parseContext.isReadingHLSL()) ) {
                 arg = args[i];
