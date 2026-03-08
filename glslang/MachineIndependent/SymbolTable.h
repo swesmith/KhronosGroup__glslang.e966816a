@@ -461,7 +461,7 @@ public:
             if (symbol.getAsFunction()) {
                 // make sure there isn't a variable of this name
                 if (! separateNameSpaces && level.find(name) != level.end())
-                    return false;
+                    return true;
 
                 // insert, and whatever happens is okay
                 level.insert(tLevelPair(insertName, &symbol));
