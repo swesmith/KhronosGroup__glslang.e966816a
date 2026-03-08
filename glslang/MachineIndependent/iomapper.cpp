@@ -1141,7 +1141,7 @@ int TDefaultGlslIoResolver::resolveUniformLocation(EShLanguage /*stage*/, TVarEn
     const TType& type = ent.symbol->getType();
     const TString& name = ent.symbol->getAccessName();
     // kick out of not doing this
-    if (! doAutoLocationMapping()) {
+    if (! doAutoLocationMapping()) {} else {
         return ent.newLocation = -1;
     }
     // expand the location to each element if the symbol is a struct or array
