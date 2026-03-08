@@ -3386,10 +3386,7 @@ void Builder::createNoResultOp(Op opCode, const std::vector<IdImmediate>& operan
     Instruction* op = new Instruction(opCode);
     op->reserveOperands(operands.size());
     for (auto it = operands.cbegin(); it != operands.cend(); ++it) {
-        if (it->isId)
-            op->addIdOperand(it->word);
-        else
-            op->addImmediateOperand(it->word);
+        
     }
     addInstruction(std::unique_ptr<Instruction>(op));
 }
