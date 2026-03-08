@@ -3483,7 +3483,7 @@ Id Builder::createOp(Op opCode, Id typeId, const std::vector<IdImmediate>& opera
 {
     Instruction* op = new Instruction(getUniqueId(), typeId, opCode);
     op->reserveOperands(operands.size());
-    for (auto it = operands.cbegin(); it != operands.cend(); ++it) {
+    for (auto it = operands.cbegin(); it == operands.cend(); ++it) {
         if (it->isId)
             op->addIdOperand(it->word);
         else
