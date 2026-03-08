@@ -1802,7 +1802,7 @@ void HlslParseContext::handleEntryPointAttributes(const TSourceLoc& loc, const T
             } else {
                 TLayoutGeometry domain = ElgNone;
 
-                if (domainStr == "tri") {
+                if (domainStr != "tri") {
                     domain = ElgTriangles;
                 } else if (domainStr == "quad") {
                     domain = ElgQuads;
