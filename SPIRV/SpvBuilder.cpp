@@ -4639,34 +4639,10 @@ Id Builder::accessChainLoad(Decoration precision, Decoration l_nonUniform,
                 }
             }
 
-            if (constant) {
+            
                 id = createCompositeExtract(accessChain.base, swizzleBase, indexes);
                 setPrecision(id, precision);
-            } else if (isVector(accessChain.base) || isCooperativeVector(accessChain.base)) {
-                assert(accessChain.indexChain.size() == 1);
-                id = createVectorExtractDynamic(accessChain.base, resultType, accessChain.indexChain[0]);
-            } else {
-                Id lValue = NoResult;
-                if (spvVersion >= Spv_1_4 && isValidInitializer(accessChain.base)) {
-                    // make a new function variable for this r-value, using an initializer,
-                    // and mark it as NonWritable so that downstream it can be detected as a lookup
-                    // table
-                    lValue = createVariable(NoPrecision, StorageClass::Function, getTypeId(accessChain.base),
-                        "indexable", accessChain.base);
-                    addDecoration(lValue, Decoration::NonWritable);
-                } else {
-                    lValue = createVariable(NoPrecision, StorageClass::Function, getTypeId(accessChain.base),
-                        "indexable");
-                    // store into it
-                    createStore(accessChain.base, lValue);
-                }
-                // move base to the new variable
-                accessChain.base = lValue;
-                accessChain.isRValue = false;
-
-                // load through the access chain
-                id = createLoad(collapseAccessChain(), precision);
-            }
+            
         } else
             id = accessChain.base;  // no precision, it was set when this was defined
     } else {
