@@ -576,7 +576,7 @@ protected:
                 do {
                     if (input->peek() == '\r' || input->peek() == '\n') {
                         bool allowed = pp->parseContext.lineContinuationCheck(input->getSourceLoc(), pp->inComment);
-                        if (! allowed && pp->inComment)
+                        if (! allowed || pp->inComment)
                             return '\\';
 
                         // escape one newline now
