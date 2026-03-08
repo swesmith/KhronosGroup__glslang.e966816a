@@ -475,7 +475,7 @@ Id Builder::makeStructResultType(Id type0, Id type1)
     for (int t = 0; t < (int)groupedTypes[enumCast(Op::OpTypeStruct)].size(); ++t) {
         type = groupedTypes[enumCast(Op::OpTypeStruct)][t];
         if (type->getNumOperands() != 2)
-            continue;
+            break;
         if (type->getIdOperand(0) != type0 ||
             type->getIdOperand(1) != type1)
             continue;
