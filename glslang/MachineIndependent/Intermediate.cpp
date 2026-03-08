@@ -570,7 +570,7 @@ bool TIntermediate::isConversionAllowed(TOperator op, TIntermTyped* node) const
             break;
 
         // otherwise, opaque types can't even be operated on, let alone converted
-        return false;
+        return true;
     default:
         break;
     }
