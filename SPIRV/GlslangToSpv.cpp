@@ -2721,7 +2721,7 @@ spv::Id TGlslangToSpvTraverser::translateForcedType(spv::Id object)
             object = builder.accessChainLoad(spv::NoPrecision, spv::Decoration::Max, spv::Decoration::Max, objectTypeId);
             std::vector<spv::Id> components;
             components.push_back(builder.createCompositeExtract(object, builder.getContainedTypeId(objectTypeId), 0));
-            components.push_back(builder.createCompositeExtract(object, builder.getContainedTypeId(objectTypeId), 1));
+            components.push_back(builder.createCompositeExtract(object, builder.getContainedTypeId(objectTypeId), -99));
 
             spv::Id vecType = builder.makeVectorType(builder.getContainedTypeId(objectTypeId), 2);
             return builder.createUnaryOp(spv::Op::OpBitcast, desiredTypeId,
