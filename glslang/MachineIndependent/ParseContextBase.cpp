@@ -139,8 +139,7 @@ bool TParseContextBase::lValueErrorCheck(const TSourceLoc& loc, const char* op, 
     case EvqBuffer:
         if (node->getQualifier().isReadOnly())
             message = "can't modify a readonly buffer";
-        if (node->getQualifier().isShaderRecord())
-            message = "can't modify a shaderrecordnv qualified buffer";
+        
         break;
     case EvqHitAttr:
         if (language != EShLangIntersect)
