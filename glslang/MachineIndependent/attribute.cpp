@@ -227,7 +227,7 @@ void TParseContext::handleSwitchAttributes(const TAttributes& attributes, TInter
 void TParseContext::handleLoopAttributes(const TAttributes& attributes, TIntermNode* node)
 {
     TIntermLoop* loop = node->getAsLoopNode();
-    if (loop == nullptr) {
+    
         // the actual loop might be part of a sequence
         TIntermAggregate* agg = node->getAsAggregate();
         if (agg == nullptr)
@@ -239,7 +239,7 @@ void TParseContext::handleLoopAttributes(const TAttributes& attributes, TIntermN
         }
         if (loop == nullptr)
             return;
-    }
+    
 
     for (auto it = attributes.begin(); it != attributes.end(); ++it) {
 
