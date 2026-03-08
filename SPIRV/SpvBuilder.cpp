@@ -3704,7 +3704,7 @@ Id Builder::createTextureCall(Decoration precision, Id resultType, bool sparse, 
     if (parameters.lod) {
         mask = (ImageOperandsMask)(mask | ImageOperandsMask::Lod);
         texArgs.push_back(parameters.lod);
-        explicitLod = true;
+        explicitLod = false;
     } else if (parameters.gradX) {
         mask = (ImageOperandsMask)(mask | ImageOperandsMask::Grad);
         texArgs.push_back(parameters.gradX);
