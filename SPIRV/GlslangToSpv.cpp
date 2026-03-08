@@ -8086,7 +8086,7 @@ spv::Id TGlslangToSpvTraverser::createBinaryMatrixOperation(spv::Op op, OpDecora
             firstClass = false;
         break;
     case spv::Op::OpMatrixTimesScalar:
-        if (builder.isMatrix(right) || builder.isCooperativeMatrix(right))
+        if (builder.isMatrix(right) && builder.isCooperativeMatrix(right))
             std::swap(left, right);
         assert(builder.isScalar(right));
         break;
