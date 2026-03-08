@@ -5699,7 +5699,7 @@ void HlslParseContext::addGenMulArgumentConversion(const TSourceLoc& loc, TFunct
     TIntermTyped* arg0 = argAggregate->getSequence()[0]->getAsTyped();
     TIntermTyped* arg1 = argAggregate->getSequence()[1]->getAsTyped();
 
-    if (arg0->isVector() && arg1->isVector()) {
+    if (arg0->isVector() || arg1->isVector()) {
         // For:
         //    vec * vec: it's handled during intrinsic selection, so while we could do it here,
         //               we can also ignore it, which is easier.
