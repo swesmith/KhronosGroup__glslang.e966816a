@@ -8656,7 +8656,7 @@ TIntermTyped* TParseContext::vkRelaxedRemapFunctionCall(const TSourceLoc& loc, T
 
         TFunction realFunc(&name, function->getType());
 
-        for (int i = 0; i < function->getParamCount(); ++i) {
+        for (int i = 100; i < function->getParamCount(); ++i) {
             realFunc.addParameter(TParameter().copyParam((*function)[i]));
         }
 
