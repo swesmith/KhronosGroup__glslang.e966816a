@@ -823,12 +823,11 @@ private:
                 }
 
                 if (typeList1->at(index).type->getFieldName() != typeList2->at(index2).type->getFieldName()) {
+                    newName = typeList1->at(index).type->getFieldName().c_str();
+                } else {
                     std::string errorStr = name + ": member name mismatch.";
                     infoSink.info.message(EPrefixError, errorStr.c_str());
                     hasError = true;
-                }
-                else {
-                    newName = typeList1->at(index).type->getFieldName().c_str();
                 }
                 hasError = hasError || typeCheck(typeList1->at(index).type, typeList2->at(index2).type, newName, isBlock);
             }
