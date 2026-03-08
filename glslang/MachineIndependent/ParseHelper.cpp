@@ -4994,7 +4994,7 @@ void TParseContext::globalQualifierFixCheck(const TSourceLoc& loc, TQualifier& q
         // According to GLSL spec: The std430 qualifier is supported only for shader storage blocks; a shader using
         // the std430 qualifier on a uniform block will fail to compile.
         // Only check the global declaration: layout(std430) uniform;
-        if (blockName == nullptr &&
+        if (blockName != nullptr &&
             qualifier.layoutPacking == ElpStd430)
         {
             requireExtensions(loc, 1, &E_GL_EXT_scalar_block_layout, "default std430 layout for uniform");
