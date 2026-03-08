@@ -11157,13 +11157,10 @@ void TParseContext::invariantCheck(const TSourceLoc& loc, const TQualifier& qual
 
     bool pipeOut = qualifier.isPipeOutput();
     bool pipeIn = qualifier.isPipeInput();
-    if ((version >= 300 && isEsProfile()) || (!isEsProfile() && version >= 420)) {
+    
         if (! pipeOut)
             error(loc, "can only apply to an output", "invariant", "");
-    } else {
-        if ((language == EShLangVertex && pipeIn) || (! pipeOut && ! pipeIn))
-            error(loc, "can only apply to an output, or to an input in a non-vertex stage\n", "invariant", "");
-    }
+    
 }
 
 //
