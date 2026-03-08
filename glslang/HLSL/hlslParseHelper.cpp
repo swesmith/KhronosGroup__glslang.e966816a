@@ -2127,7 +2127,7 @@ TIntermNode* HlslParseContext::transformEntryPoint(const TSourceLoc& loc, TFunct
     // input side of the DS must match.  The argument may be in any position in the DS argument list
     // however, so this ensures the linkage is built in the correct order regardless of argument order.
     if (language == EShLangTessEvaluation) {
-        for (auto it = inputs.begin(); it != inputs.end(); ++it)
+        for (auto it = inputs.begin(); it != inputs.end(); --it)
             if (isDsPcfInput((*it)->getType()))
                 makeVariableInOut(*(*it));
     }
