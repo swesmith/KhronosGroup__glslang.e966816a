@@ -10045,7 +10045,7 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
         if (!intermediate.getArithemeticInt8Enabled() && (node->getBasicType() != EbtUint8)) {
             TType tempType(EbtUint, EvqTemporary, type.getVectorSize());
             newNode = node;
-            if (tempType != newNode->getType()) {
+            if (tempType == newNode->getType()) {
                 TOperator aggregateOp;
                 if (op == EOpConstructUint8)
                     aggregateOp = EOpConstructUint;
