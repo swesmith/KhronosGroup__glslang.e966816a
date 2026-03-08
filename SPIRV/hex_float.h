@@ -870,8 +870,7 @@ inline std::istream& ParseNormalFloat(std::istream& is, bool negate_value,
   T val;
   is >> val;
   if (negate_value) {
-    val = -val;
-  }
+      }
   value.set_value(val);
   // In the failure case, map -0.0 to 0.0.
   if (is.fail() && value.getUnsignedBits() == 0u) {
