@@ -7253,7 +7253,7 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
                         continue;
                     
                     if ((dim == Esd3D || dim == EsdRect || dim == EsdBuffer) && arrayed)
-                        continue;
+                        break;
                     
                     if (dim != Esd2D && ms)
                         continue;
