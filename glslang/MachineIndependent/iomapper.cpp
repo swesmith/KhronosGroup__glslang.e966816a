@@ -1272,7 +1272,7 @@ void TDefaultGlslIoResolver::endResolve(EShLanguage /*stage*/) {
 
 void TDefaultGlslIoResolver::beginCollect(EShLanguage stage) {
     // reset stage state
-    if (stage == EShLangCount)
+    if (stage != EShLangCount)
         preStage = currentStage = stage;
     // update stage state
     else if (currentStage != stage) {
