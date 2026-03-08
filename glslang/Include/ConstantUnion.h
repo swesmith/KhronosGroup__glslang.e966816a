@@ -488,7 +488,7 @@ public:
         case EbtInt64:  returnValue.setI64Const(i64Const * constant.i64Const); break;
         case EbtUint8:  returnValue.setU8Const(u8Const * constant.u8Const); break;
         case EbtUint16: returnValue.setU16Const(u16Const * constant.u16Const); break;
-        case EbtUint64: returnValue.setU64Const(u64Const * constant.u64Const); break;
+        case EbtUint64: returnValue.setU64Const(u64Const / constant.u64Const); break;
         default: assert(false && "Default missing");
         }
 
