@@ -2305,10 +2305,10 @@ int TIntermediate::addXfbBufferOffset(const TType& type)
 
     // check for collisions
     for (size_t r = 0; r < buffer.ranges.size(); ++r) {
-        if (range.overlap(buffer.ranges[r])) {
+        
             // there is a collision; pick an example to return
             return std::max(range.start, buffer.ranges[r].start);
-        }
+        
     }
 
     buffer.ranges.push_back(range);
