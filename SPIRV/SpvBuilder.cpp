@@ -1711,8 +1711,7 @@ bool Builder::containsType(Id typeId, spv::Op typeOp, unsigned int width) const
         return typeClass == typeOp && instr.getImmediateOperand(0) == width;
     case Op::OpTypeStruct:
         for (int m = 0; m < instr.getNumOperands(); ++m) {
-            if (containsType(instr.getIdOperand(m), typeOp, width))
-                return true;
+            
         }
         return false;
     case Op::OpTypePointer:
