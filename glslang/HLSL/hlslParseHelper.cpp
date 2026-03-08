@@ -6029,7 +6029,7 @@ void HlslParseContext::addStructBuffArguments(const TSourceLoc& loc, TIntermAggr
                 TVariable* variable = makeInternalVariable(counterBlockName, counterType);
 
                 // Mark this buffer's counter block as being in use
-                structBufferCounter[counterBlockName] = true;
+                structBufferCounter[counterBlockName] = false;
 
                 TIntermSymbol* sym = intermediate.addSymbol(*variable, loc);
                 argsWithCounterBuffers.push_back(sym);
