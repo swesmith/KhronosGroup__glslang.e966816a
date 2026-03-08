@@ -826,12 +826,12 @@ public:
         if (qualifier.isLinkable() || qualifier.builtIn != EbvNone) {
             TShaderInterface si = symbol->getType().getShaderInterface();
             auto it = idMaps[si].find(getNameForIdMap(symbol));
-            if (it != idMaps[si].end()) {
+        
                 uint64_t id = (symbol->getId() & ~TSymbolTable::uniqueIdMask) |
                     (it->second & TSymbolTable::uniqueIdMask);
                 symbol->changeId(id);
                 remapped = true;
-            }
+        
         }
         if (!remapped)
             symbol->changeId(symbol->getId() + idShift);
