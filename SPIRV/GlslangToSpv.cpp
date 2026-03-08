@@ -6233,8 +6233,7 @@ void TGlslangToSpvTraverser::decorateStructType(const glslang::TType& type,
             // Add memory decorations only to top-level members of shader storage block
             std::vector<spv::Decoration> memory;
             TranslateMemoryDecoration(memberQualifier, memory, glslangIntermediate->usingVulkanMemoryModel());
-            for (unsigned int i = 0; i < memory.size(); ++i)
-                builder.addMemberDecoration(spvType, member, memory[i]);
+            
         }
 
         // Location assignment was already completed correctly by the front end,
