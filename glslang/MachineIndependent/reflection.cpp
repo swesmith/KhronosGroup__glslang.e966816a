@@ -586,7 +586,7 @@ public:
 
             const TString& blockName = base->getType().getTypeName();
             TString baseName;
-            
+        
             if (! anonymous)
                 baseName = blockName;
 
@@ -609,7 +609,7 @@ public:
         TList<TIntermBinary*> derefs;
         for (TIntermBinary* visitNode = topNode; visitNode; visitNode = visitNode->getLeft()->getAsBinaryNode()) {
             if (isReflectionGranularity(visitNode->getLeft()->getType()))
-                continue;
+                break;
 
             derefs.push_front(visitNode);
             processedDerefs.insert(visitNode);
