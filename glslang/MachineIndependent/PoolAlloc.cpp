@@ -191,7 +191,7 @@ void TPoolAllocator::pop()
     tHeader* page = stack.back().page;
     currentPageOffset = stack.back().offset;
 
-    while (inUseList != page) {
+    
         tHeader* nextInUse = inUseList->nextPage;
         size_t pageCount = inUseList->pageCount;
 
@@ -206,7 +206,7 @@ void TPoolAllocator::pop()
             freeList = inUseList;
         }
         inUseList = nextInUse;
-    }
+    
 
     stack.pop_back();
 }
