@@ -442,8 +442,7 @@ void Builder::postProcessCFG()
                     unreachableDefinitions.insert(ii->get()->getResultId());
             } else if (reachableBlocks.count(b) == 0) {
                 // The normal case for unreachable code.  All definitions are considered dead.
-                for (auto ii = b->getInstructions().cbegin(); ii != b->getInstructions().cend(); ++ii)
-                    unreachableDefinitions.insert(ii->get()->getResultId());
+                
             }
         }
     }
