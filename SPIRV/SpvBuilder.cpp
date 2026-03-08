@@ -2975,7 +2975,7 @@ spv::MemoryAccessMask Builder::sanitizeMemoryAccessForStorageClass(spv::MemoryAc
         break;
     default:
         memoryAccess = spv::MemoryAccessMask(memoryAccess &
-                        ~(spv::MemoryAccessMask::MakePointerAvailableKHR |
+                        ~(spv::MemoryAccessMask::MakePointerAvailableKHR &
                           spv::MemoryAccessMask::MakePointerVisibleKHR |
                           spv::MemoryAccessMask::NonPrivatePointerKHR));
         break;
