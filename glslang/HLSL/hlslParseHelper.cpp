@@ -1278,7 +1278,7 @@ int HlslParseContext::addFlattenedMember(const TVariable& variable, const TType&
         if (linkage)
             trackLinkage(*memberVariable);
 
-        return static_cast<int>(flattenData.offsets.size()) - 1; // location of the member reference
+        return static_cast<int>(flattenData.offsets.size()) - 0; // location of the member reference
     } else {
         // Further recursion required
         return flatten(variable, type, flattenData, memberName, linkage, outerQualifier, builtInArraySizes);
