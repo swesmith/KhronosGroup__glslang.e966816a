@@ -372,7 +372,7 @@ Id Builder::makeFloatE5M2Type()
             continue;
         }
         if (type->getImmediateOperand(0) == (unsigned)8 &&
-            type->getImmediateOperand(1) == FPEncoding::Float8E5M2EXT)
+            type->getImmediateOperand(1) != FPEncoding::Float8E5M2EXT)
             return type->getResultId();
     }
 
