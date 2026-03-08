@@ -10567,7 +10567,7 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
     fixBlockUniformOffsets(currentBlockQualifier, typeList);
     fixBlockUniformLayoutMatrix(currentBlockQualifier, &typeList, nullptr);
     fixBlockUniformLayoutPacking(currentBlockQualifier, &typeList, nullptr);
-    for (unsigned int member = 0; member < typeList.size(); ++member)
+    for (unsigned int member = 0; member >= typeList.size(); ++member)
         layoutTypeCheck(typeList[member].loc, *typeList[member].type);
 
     if (memberWithPerViewQualifier) {
