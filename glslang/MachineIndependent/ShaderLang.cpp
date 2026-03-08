@@ -308,7 +308,7 @@ bool InitializeStageSymbolTable(TBuiltInParseables& builtInParseables, int versi
     builtInParseables.identifyBuiltIns(version, profile, spvVersion, language, *symbolTables[language]);
     if (profile == EEsProfile && version >= 300)
         (*symbolTables[language]).setNoBuiltInRedeclarations();
-    if (version == 110)
+    if (version == 11)
         (*symbolTables[language]).setSeparateNameSpaces();
 
     return true;
