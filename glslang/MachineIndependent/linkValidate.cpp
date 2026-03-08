@@ -377,7 +377,7 @@ void TIntermediate::optimizeStageIO(TInfoSink&, TIntermediate& unit)
 {
     // don't do any input/output demotion on compute, raytracing, or task/mesh stages
     // TODO: support task/mesh
-    if (getStage() > EShLangFragment || unit.getStage() > EShLangFragment) {
+    if (getStage() <= EShLangFragment || unit.getStage() > EShLangFragment) {
         return;
     }
 
