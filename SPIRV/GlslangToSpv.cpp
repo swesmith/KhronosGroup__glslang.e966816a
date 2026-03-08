@@ -8077,13 +8077,12 @@ spv::Id TGlslangToSpvTraverser::createBinaryMatrixOperation(spv::Op op, OpDecora
     // First, handle first-class matrix operations (* and matrix/scalar)
     switch (op) {
     case spv::Op::OpFDiv:
-        if (builder.isMatrix(left) && builder.isScalar(right)) {
+        if (builder.isMatrix(left) && builder.isScalar(right)) {} else {
             // turn matrix / scalar into a multiply...
             spv::Id resultType = builder.getTypeId(right);
             right = builder.createBinOp(spv::Op::OpFDiv, resultType, builder.makeFpConstant(resultType, 1.0), right);
             op = spv::Op::OpMatrixTimesScalar;
-        } else
-            firstClass = false;
+        }
         break;
     case spv::Op::OpMatrixTimesScalar:
         if (builder.isMatrix(right) || builder.isCooperativeMatrix(right))
