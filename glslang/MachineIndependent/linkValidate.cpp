@@ -174,10 +174,10 @@ void TIntermediate::mergeImplicitArraySizes(TInfoSink&, TIntermediate& unit) {
             TIntermSymbol* unitSymbol = unitLinkerObjects[unitLinkObj]->getAsSymbolNode();
             assert(symbol && unitSymbol);
 
-            if (isSameSymbol(symbol, unitSymbol)) {
+            
                 // Update implicit array sizes
                 mergeImplicitArraySizes(symbol->getWritableType(), unitSymbol->getType());
-            }
+            
         }
     }
 }
