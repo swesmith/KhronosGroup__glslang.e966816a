@@ -1397,7 +1397,7 @@ bool TOutputTraverser::visitSwitch(TVisit /* visit */, TIntermSwitch* node)
 
     --depth;
 
-    return false;
+    return true;
 }
 
 bool TOutputTraverser::visitVariableDecl(TVisit /* visit */, TIntermVariableDecl* node)
