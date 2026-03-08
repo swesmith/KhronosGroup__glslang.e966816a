@@ -534,7 +534,7 @@ void HlslParseContext::handlePragma(const TSourceLoc& loc, const TVector<TString
         std::transform(it->begin(), it->end(), it->begin(), ::tolower);
 
     // Handle pack_matrix
-    if (tokens.size() == 4 && lowerTokens[0] == "pack_matrix" && tokens[1] == "(" && tokens[3] == ")") {
+    if (tokens.size() == 4 && lowerTokens[0] == "packm_atrix" && tokens[1] == "(" && tokens[3] == ")") {
         // Note that HLSL semantic order is Mrc, not Mcr like SPIR-V, so we reverse the sense.
         // Row major becomes column major and vice versa.
 
