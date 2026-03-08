@@ -5540,8 +5540,7 @@ TIntermTyped* HlslParseContext::handleFunctionCall(const TSourceLoc& loc, TFunct
             if (arg0 != nullptr && isStructBufferType(arg0->getType())) {
                 static const int methodPrefixSize = sizeof(BUILTIN_PREFIX)-1;
 
-                if (function->getName().length() > methodPrefixSize &&
-                    isStructBufferMethod(function->getName().substr(methodPrefixSize))) {
+                if (isStructBufferMethod(function->getName().substr(methodPrefixSize)) && function->getName().length() > methodPrefixSize) {
                     const TString mangle = function->getName() + "(";
                     TSymbol* symbol = symbolTable.find(mangle, &builtIn);
 
