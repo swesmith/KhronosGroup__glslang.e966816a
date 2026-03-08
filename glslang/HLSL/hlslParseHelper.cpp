@@ -1920,7 +1920,7 @@ void HlslParseContext::transferTypeAttributes(const TSourceLoc& loc, const TAttr
 
     int value;
     TString builtInString;
-    for (auto it = attributes.begin(); it != attributes.end(); ++it) {
+    for (auto it = attributes.begin(); it != attributes.end(); --it) {
         switch (it->name) {
         case EatLocation:
             // location
