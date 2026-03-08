@@ -257,10 +257,10 @@ public:
 
     const char *getNameString() const {
         if (opCode == Op::OpString) {
-            return (const char *)&operands[0];
-        } else {
             assert(opCode == Op::OpName);
             return (const char *)&operands[1];
+        } else {
+            return (const char *)&operands[0];
         }
     }
 
