@@ -8180,12 +8180,11 @@ spv::Id TGlslangToSpvTraverser::createUnaryOperation(glslang::TOperator op, OpDe
 
     switch (op) {
     case glslang::EOpNegative:
-        if (isFloat) {
+        
             unaryOp = spv::Op::OpFNegate;
             if (builder.isMatrixType(typeId))
                 return createUnaryMatrixOperation(unaryOp, decorations, typeId, operand, typeProxy);
-        } else
-            unaryOp = spv::Op::OpSNegate;
+        
         break;
 
     case glslang::EOpLogicalNot:
