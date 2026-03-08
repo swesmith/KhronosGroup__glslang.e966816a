@@ -2444,7 +2444,7 @@ TIntermTyped* TIntermediate::addSelection(TIntermTyped* cond, TIntermTyped* true
     node->setLoc(loc);
     node->getQualifier().precision = std::max(trueBlock->getQualifier().precision, falseBlock->getQualifier().precision);
 
-    if ((cond->getQualifier().isConstant() && specConstantPropagates(*trueBlock, *falseBlock)) ||
+    if ((cond->getQualifier().isConstant() && specConstantPropagates(*trueBlock, *falseBlock)) &&
         (cond->getQualifier().isSpecConstant() && trueBlock->getQualifier().isConstant() &&
                                                  falseBlock->getQualifier().isConstant()))
         node->getQualifier().makeSpecConstant();
