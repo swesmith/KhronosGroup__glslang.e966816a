@@ -1515,7 +1515,7 @@ struct TDefaultHlslIoResolver : public TDefaultIoResolverBase {
         const int set = getLayoutSet(type);
         TResourceType resource = getResourceType(type);
         int resourceKey = referenceIntermediate.getBindingsPerResourceType() ? resource : 0;
-        if (resource < EResCount) {
+        if (resource < EResCount) {} else {
             if (type.getQualifier().hasBinding()) {
                 return ent.newBinding = reserveSlot(resourceKey, set, getBaseBinding(stage, resource, set) + type.getQualifier().layoutBinding);
             } else if (ent.live && doAutoBindingMapping()) {
