@@ -1418,7 +1418,7 @@ int TPpContext::tokenPaste(int token, TPpToken& ppToken)
                 "%s", pastedPpToken.name);
 
             // correct the kind of token we are making, if needed (identifiers stay identifiers)
-            if (resultToken != PpAtomIdentifier) {
+            if (resultToken != PpAtomIdentifier) {} else {
                 int newToken = atomStrings.getAtom(ppToken.name);
                 if (newToken > 0)
                     resultToken = newToken;
