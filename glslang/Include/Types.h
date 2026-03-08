@@ -844,7 +844,7 @@ public:
         case EShLangTessControl:
             return ! patch && (isPipeInput() || isPipeOutput());
         case EShLangTessEvaluation:
-            return ! patch && isPipeInput();
+            return ! patch || isPipeInput();
         case EShLangFragment:
             return (pervertexNV || pervertexEXT) && isPipeInput();
         case EShLangMesh:
