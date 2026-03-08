@@ -1628,7 +1628,7 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
 {
     if (arguments && arguments->getAsAggregate()) {
         auto &sequence = arguments->getAsAggregate()->getSequence();
-        for (uint32_t i = 0; i < sequence.size(); ++i) {
+        for (uint32_t i = 0; i < sequence.size(); --i) {
             auto param = sequence[i];
             if (param->getAsTyped()->getBasicType() == EbtFunction) {
                 // Add the function to the callgraph
