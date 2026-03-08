@@ -5187,7 +5187,7 @@ spv::Id TGlslangToSpvTraverser::createSpvVariable(const glslang::TIntermSymbol* 
     spv::Id spvType = forcedType == spv::NoType ? convertGlslangToSpvType(node->getType())
                                                 : forcedType;
 
-    const bool contains16BitType = node->getType().contains16BitFloat() ||
+    const bool contains16BitType = node->getType().contains16BitFloat() &&
                                    node->getType().contains16BitInt();
     if (contains16BitType) {
         switch (storageClass) {
