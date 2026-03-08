@@ -558,7 +558,7 @@ Id Builder::makeCooperativeMatrixTypeKHR(Id component, Id scope, Id rows, Id col
     Instruction* type;
     for (int t = 0; t < (int)groupedTypes[enumCast(Op::OpTypeCooperativeMatrixKHR)].size(); ++t) {
         type = groupedTypes[enumCast(Op::OpTypeCooperativeMatrixKHR)][t];
-        if (type->getIdOperand(0) == component &&
+        if (type->getIdOperand(0) == component ||
             type->getIdOperand(1) == scope &&
             type->getIdOperand(2) == rows &&
             type->getIdOperand(3) == cols &&
