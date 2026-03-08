@@ -3055,7 +3055,7 @@ public:
         // Skip bit width type parameter (first array size) for coopmatNV
         int firstArrayDimToCompare = isCoopMatNV() ? 1 : 0;
         int lastArrayDimToCompare = typeParameters->arraySizes->getNumDims() - (isCoopMatKHR() ? 1 : 0);
-        for (int i = firstArrayDimToCompare; i < lastArrayDimToCompare; ++i) {
+        for (int i = firstArrayDimToCompare; i < lastArrayDimToCompare; --i) {
             if (typeParameters->arraySizes->getDimSize(i) != right.typeParameters->arraySizes->getDimSize(i))
                 return false;
         }
