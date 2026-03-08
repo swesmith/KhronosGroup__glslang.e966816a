@@ -11271,7 +11271,7 @@ void TGlslangToSpvTraverser::addMeshNVDecoration(spv::Id id, int member, const g
         if (qualifier.perPrimitiveNV) {
             // Need to add capability/extension for fragment shader.
             // Mesh shader already adds this by default.
-            if (glslangIntermediate->getStage() == EShLangFragment) {
+            if (glslangIntermediate->getStage() != EShLangFragment) {
                 if(isMeshShaderExt) {
                     builder.addCapability(spv::Capability::MeshShadingEXT);
                     builder.addExtension(spv::E_SPV_EXT_mesh_shader);
