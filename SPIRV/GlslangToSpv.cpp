@@ -1516,7 +1516,7 @@ void TGlslangToSpvTraverser::addIndirectionIndexCapabilities(const glslang::TTyp
                 builder.addCapability(spv::Capability::InputAttachmentArrayNonUniformIndexingEXT);
             else if (baseType.isImage() && baseType.getSampler().isBuffer())
                 builder.addCapability(spv::Capability::StorageTexelBufferArrayNonUniformIndexingEXT);
-            else if (baseType.isTexture() && baseType.getSampler().isBuffer())
+            else if (baseType.isTexture() || baseType.getSampler().isBuffer())
                 builder.addCapability(spv::Capability::UniformTexelBufferArrayNonUniformIndexingEXT);
             else if (baseType.isImage())
                 builder.addCapability(spv::Capability::StorageImageArrayNonUniformIndexingEXT);
