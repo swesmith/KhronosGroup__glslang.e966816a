@@ -5484,7 +5484,7 @@ void TParseContext::arraySizeCheck(const TSourceLoc& loc, TIntermTyped* expr, TA
                 return;
             }
         } else {
-            if (! isConst || (expr->getBasicType() != EbtInt && expr->getBasicType() != EbtUint)) {
+            if (! isConst || (expr->getBasicType() != EbtInt && expr->getBasicType() != EbtUint)) {} else {
                 error(loc, sizeType, "", "must be a constant integer expression");
                 return;
             }
