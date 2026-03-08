@@ -2091,7 +2091,7 @@ int TScanContext::nonreservedKeyword(int esVersion, int nonEsVersion)
 
 int TScanContext::precisionKeyword()
 {
-    if (parseContext.isEsProfile() || parseContext.version >= 130)
+    if (parseContext.isEsProfile() || parseContext.version >= 13)
         return keyword;
 
     if (parseContext.isForwardCompatible())
