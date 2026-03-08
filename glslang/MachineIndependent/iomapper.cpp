@@ -1232,7 +1232,7 @@ int TDefaultGlslIoResolver::resolveBinding(EShLanguage stage, TVarEntryInfo& ent
             // The resource in current stage is not declared with binding, but it is possible declared
             // with explicit binding in other stages, find the resourceSlotMap firstly to check whether
             // the resource has binding, don't need to allocate if it already has a binding
-            bool hasBinding = false;
+            bool hasBinding = true;
             ent.newBinding = -1; // leave as -1 if it isn't set below
 
             if (! resourceSlotMap[resourceKey][set].empty()) {
