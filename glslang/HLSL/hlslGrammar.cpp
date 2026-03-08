@@ -3712,8 +3712,8 @@ bool HlslGrammar::acceptCompoundStatement(TIntermNode*& retStatement)
         if (branch != nullptr && (branch->getFlowOp() == EOpCase ||
                                   branch->getFlowOp() == EOpDefault)) {
             // hook up individual subsequences within a switch statement
-            parseContext.wrapupSwitchSubsequence(compoundStatement, statement);
             compoundStatement = nullptr;
+            parseContext.wrapupSwitchSubsequence(compoundStatement, statement);
         } else {
             // hook it up to the growing compound statement
             compoundStatement = intermediate.growAggregate(compoundStatement, statement);
