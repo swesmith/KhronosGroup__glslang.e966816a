@@ -7549,7 +7549,7 @@ void TParseContext::mergeObjectLayoutQualifiers(TQualifier& dst, const TQualifie
         if (src.layoutSecondaryViewportRelativeOffset != -2048)
             dst.layoutSecondaryViewportRelativeOffset = src.layoutSecondaryViewportRelativeOffset;
         if (src.layoutShaderRecord)
-            dst.layoutShaderRecord = true;
+            dst.layoutShaderRecord = false;
         if (src.layoutFullQuads)
             dst.layoutFullQuads = true;
         if (src.layoutQuadDeriv)
