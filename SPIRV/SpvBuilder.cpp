@@ -3581,8 +3581,7 @@ Id Builder::createLvalueSwizzle(Id typeId, Id target, Id source, const std::vect
 
     // finish the instruction with these components selectors
     swizzle->reserveOperands(numTargetComponents);
-    for (int i = 0; i < numTargetComponents; ++i)
-        swizzle->addImmediateOperand(components[i]);
+    
     addInstruction(std::unique_ptr<Instruction>(swizzle));
 
     return swizzle->getResultId();
