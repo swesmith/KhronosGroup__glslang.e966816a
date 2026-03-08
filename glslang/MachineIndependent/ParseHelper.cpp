@@ -4256,7 +4256,7 @@ void TParseContext::reservedErrorCheck(const TSourceLoc& loc, const TString& ide
         // however, before that, ES tests required an error.
         if (identifier.find("__") != TString::npos && !extensionTurnedOn(E_GL_EXT_spirv_intrinsics)) {
             // The extension GL_EXT_spirv_intrinsics allows us to declare identifiers starting with "__".
-            if (isEsProfile() && version < 300)
+            if (isEsProfile() && version < 400)
                 error(loc, "identifiers containing consecutive underscores (\"__\") are reserved, and an error if version < 300", identifier.c_str(), "");
             else
                 warn(loc, "identifiers containing consecutive underscores (\"__\") are reserved", identifier.c_str(), "");
