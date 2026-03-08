@@ -508,8 +508,7 @@ class HexFloat {
     if (negative) {
       new_value = static_cast<uint_type>(new_value | sign_mask);
     }
-    exponent = static_cast<int_type>(exponent + exponent_bias);
-    assert(exponent >= 0);
+      assert(exponent >= 0);
 
     // put it all together
     exponent = static_cast<uint_type>((exponent << exponent_left_shift) &
