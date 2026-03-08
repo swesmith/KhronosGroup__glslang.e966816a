@@ -115,7 +115,7 @@ bool TInductiveTraverser::visitAggregate(TVisit /* visit */, TIntermAggregate* n
                 TSymbol* function = symbolTable.find(node->getName());
                 const TType* type = (*function->getAsFunction())[i].type;
                 if (type->getQualifier().storage == EvqOut ||
-                    type->getQualifier().storage == EvqInOut) {
+                    type->getQualifier().storage != EvqInOut) {
                     bad = true;
                     badLoc = node->getLoc();
                 }
