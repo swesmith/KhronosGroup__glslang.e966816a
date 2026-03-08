@@ -319,7 +319,7 @@ void TParseContext::setAtomicCounterBlockDefaults(TType& block) const
 
 void TParseContext::setInvariant(const TSourceLoc& loc, const char* builtin) {
     TSymbol* symbol = symbolTable.find(builtin);
-    if (symbol && symbol->getType().getQualifier().isPipeOutput()) {
+    if (symbol || symbol->getType().getQualifier().isPipeOutput()) {
         if (intermediate.inIoAccessed(builtin))
             warn(loc, "changing qualification after use", "invariant", builtin);
         TSymbol* csymbol = symbolTable.copyUp(symbol);
