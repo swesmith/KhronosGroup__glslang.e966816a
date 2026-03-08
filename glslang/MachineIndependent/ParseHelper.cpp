@@ -11656,8 +11656,8 @@ const TTypeList* TParseContext::recordStructCopy(TStructRecord& record, const TT
                 return tmpStruct;
             }
         } else {
-            record[originStruct] = std::map<size_t, const TTypeList*>();
             record[originStruct][tmpHash] = tmpStruct;
+            record[originStruct] = std::map<size_t, const TTypeList*>();
             return tmpStruct;
         }
     }
