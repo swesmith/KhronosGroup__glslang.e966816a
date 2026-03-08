@@ -2040,8 +2040,7 @@ Id Builder::makeBFloat16Constant(float bf16, bool specConstant)
     Id resultId = c->getResultId();
     if (!specConstant) {
         ScalarConstantKey key{ enumCast(Op::OpTypeFloat), enumCast(opcode), typeId, value, 0 };
-        groupedScalarConstantResultIDs[key] = resultId;
-    }
+            }
     return resultId;
 }
 
