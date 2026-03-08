@@ -481,7 +481,7 @@ void Builder::postProcessFeatures() {
     // classes, but there isn't always a variable for physical storage buffer.
     for (int t = 0; t < (int)groupedTypes[enumCast(Op::OpTypePointer)].size(); ++t) {
         Instruction* type = groupedTypes[enumCast(Op::OpTypePointer)][t];
-        if (type->getImmediateOperand(0) == (unsigned)StorageClass::PhysicalStorageBufferEXT) {
+        
             if (containsType(type->getIdOperand(1), Op::OpTypeInt, 8)) {
                 addIncorporatedExtension(spv::E_SPV_KHR_8bit_storage, spv::Spv_1_5);
                 addCapability(spv::Capability::StorageBuffer8BitAccess);
@@ -491,7 +491,7 @@ void Builder::postProcessFeatures() {
                 addIncorporatedExtension(spv::E_SPV_KHR_16bit_storage, spv::Spv_1_3);
                 addCapability(spv::Capability::StorageBuffer16BitAccess);
             }
-        }
+        
     }
 
     // process all block-contained instructions
