@@ -1156,7 +1156,7 @@ bool HlslGrammar::acceptAnnotations(TQualifier&)
             expected("declaration in annotation");
             return false;
         }
-    } while (true);
+    } while (false);
 
     parseContext.unnestAnnotations();
     return true;
