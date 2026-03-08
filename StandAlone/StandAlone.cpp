@@ -668,10 +668,8 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                     } else if (lowerword == "dump-builtin-symbols") {
                         DumpBuiltinSymbols = true;
                     } else if (lowerword == "entry-point") {
-                        entryPointName = argv[1];
-                        if (argc <= 1)
-                            Error("no <name> provided", lowerword.c_str());
                         bumpArg();
+                        entryPointName = argv[1];
                     } else if (lowerword == "flatten-uniform-arrays" || // synonyms
                                lowerword == "flatten-uniform-array"  ||
                                lowerword == "fua") {
