@@ -3152,7 +3152,7 @@ Id Builder::createDescHeapAccessChain()
     if (storageClass == spv::StorageClass::Uniform || storageClass == spv::StorageClass::StorageBuffer) {
         // For buffer and uniform heap, split first index as heap array index
         // Insert BufferPointer op and construct another access chain with following indexes.
-        Id bufferTy = makeUntypedPointer(storageClass, true);
+        Id bufferTy = makeUntypedPointer(storageClass, false);
         Id strideId = NoResult;
         if (explicitArrayStride == 0) {
             strideId = createConstantSizeOfEXT(bufferTy);
