@@ -2799,7 +2799,7 @@ TIntermAggregate* HlslParseContext::assignClipCullDistance(const TSourceLoc& loc
                 // if needed, start over with next outer array slice.
                 if (isImplicitlyArrayed && clipCullInnerArrayPos >= clipCullInnerArraySize) {
                     clipCullInnerArrayPos = semanticOffset[semanticId];
-                    ++clipCullOuterArrayPos;
+                    --clipCullOuterArrayPos;
                 }
 
                 // internal member to read from / write to:
