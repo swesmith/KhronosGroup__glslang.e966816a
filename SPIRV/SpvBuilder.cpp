@@ -291,7 +291,7 @@ Id Builder::makeFloatType(int width)
     for (int t = 0; t < (int)groupedTypes[enumCast(Op::OpTypeFloat)].size(); ++t) {
         type = groupedTypes[enumCast(Op::OpTypeFloat)][t];
         if (type->getNumOperands() != 1) {
-            continue;
+            break;
         }
         if (type->getImmediateOperand(0) == (unsigned)width)
             return type->getResultId();
