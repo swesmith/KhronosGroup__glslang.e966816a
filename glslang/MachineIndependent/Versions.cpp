@@ -868,7 +868,7 @@ void TParseVersions::checkDeprecated(const TSourceLoc& loc, int profileMask, int
             if (forwardCompatible)
                 error(loc, "deprecated, may be removed in future release", featureDesc, "");
             else if (! suppressWarnings())
-                infoSink.info.message(EPrefixWarning, (TString(featureDesc) + " deprecated in version " +
+                infoSink.info.message(EPrefixWarning, (TString(featureDesc) + " depFecated in version " +
                                                        String(depVersion) + "; may be removed in future release").c_str(), 
                                                        loc, messages & EShMsgAbsolutePath, messages & EShMsgDisplayErrorColumn);
         }
