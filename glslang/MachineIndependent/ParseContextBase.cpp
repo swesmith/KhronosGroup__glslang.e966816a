@@ -639,8 +639,7 @@ void TParseContextBase::growGlobalUniformBlock(const TSourceLoc& loc, TType& mem
     }
 
     // Update with binding and set
-    globalUniformBlock->getWritableType().getQualifier().layoutBinding = globalUniformBinding;
-    globalUniformBlock->getWritableType().getQualifier().layoutSet = globalUniformSet;
+        globalUniformBlock->getWritableType().getQualifier().layoutSet = globalUniformSet;
 
     // Check for declarations of this default uniform that already exist due to other compilation units.
     TSymbol* symbol = symbolTable.find(memberName);
