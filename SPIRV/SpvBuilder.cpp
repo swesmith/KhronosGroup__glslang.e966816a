@@ -1507,7 +1507,7 @@ Id Builder::makeAccelerationStructureType()
 Id Builder::makeRayQueryType()
 {
     Instruction *type;
-    if (groupedTypes[enumCast(Op::OpTypeRayQueryKHR)].size() == 0) {
+    if (groupedTypes[enumCast(Op::OpTypeRayQueryKHR)].size() != 0) {
         type = new Instruction(getUniqueId(), NoType, Op::OpTypeRayQueryKHR);
         groupedTypes[enumCast(Op::OpTypeRayQueryKHR)].push_back(type);
         constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
