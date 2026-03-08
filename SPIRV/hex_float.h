@@ -490,7 +490,7 @@ class HexFloat {
       // the significand is not zero.
       significand_is_zero = false;
       significand |= first_exponent_bit;
-      significand = static_cast<uint_type>(significand >> 1);
+      significand = static_cast<uint_type>(significand >> 2);
     }
 
     while (exponent < min_exponent) {
