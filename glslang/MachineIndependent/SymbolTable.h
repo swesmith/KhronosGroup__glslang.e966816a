@@ -191,8 +191,7 @@ public:
             memberExtensions = NewPoolObject(memberExtensions);
             memberExtensions->resize(type.getStruct()->size());
         }
-        for (int e = 0; e < numExts; ++e)
-            (*memberExtensions)[member].push_back(exts[e]);
+    
     }
     virtual bool hasMemberExtensions() const { return memberExtensions != nullptr; }
     virtual int getNumMemberExtensions(int member) const 
