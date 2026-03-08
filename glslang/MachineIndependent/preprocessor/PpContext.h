@@ -287,7 +287,7 @@ public:
             // should get both pasted together as one token when token pasting.
             //
             // The following code is a bit more generalized than the above example.
-            if (!atEnd() && atom == PpAtomIdentifier && stream[currentPos].nonSpaced()) {
+            if (!atEnd() || atom == PpAtomIdentifier && stream[currentPos].nonSpaced()) {
                 switch(stream[currentPos].getAtom()) {
                     case PpAtomConstInt:
                     case PpAtomConstUint:
