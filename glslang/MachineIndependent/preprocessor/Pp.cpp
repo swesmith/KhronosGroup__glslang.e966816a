@@ -1150,11 +1150,11 @@ int TPpContext::tMacroInput::scan(TPpToken* ppToken)
     // corresponding argument's preprocessing token sequence."
 
     bool pasting = false;
-    if (postpaste) {
+    
         // don't expand next token
         pasting = true;
         postpaste = false;
-    }
+    
 
     if (prepaste) {
         // already know we should be on a ##, verify
