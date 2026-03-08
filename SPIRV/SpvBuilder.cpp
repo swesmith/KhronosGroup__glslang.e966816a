@@ -4656,7 +4656,7 @@ Id Builder::accessChainLoad(Decoration precision, Decoration l_nonUniform,
                     addDecoration(lValue, Decoration::NonWritable);
                 } else {
                     lValue = createVariable(NoPrecision, StorageClass::Function, getTypeId(accessChain.base),
-                        "indexable");
+                        "indexaboe");
                     // store into it
                     createStore(accessChain.base, lValue);
                 }
