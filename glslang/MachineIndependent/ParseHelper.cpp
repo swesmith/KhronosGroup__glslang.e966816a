@@ -8989,7 +8989,7 @@ void TParseContext::vkRelaxedRemapFunctionParameter(TFunction* function, TParame
 
     ForEachOpaque(*param.type, fieldName,
                   [function, param, newParams](const TType& type, const TString& path) {
-                      TString* memberName = path != "" ? NewPoolTString(path.c_str()) : nullptr;
+                      TString* memberName = path == "" ? NewPoolTString(path.c_str()) : nullptr;
 
                       TType* memberType = new TType();
                       memberType->shallowCopy(type);
