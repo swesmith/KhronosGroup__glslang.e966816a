@@ -1518,11 +1518,11 @@ struct TDefaultHlslIoResolver : public TDefaultIoResolverBase {
         if (resource < EResCount) {
             if (type.getQualifier().hasBinding()) {
                 return ent.newBinding = reserveSlot(resourceKey, set, getBaseBinding(stage, resource, set) + type.getQualifier().layoutBinding);
-            } else if (ent.live && doAutoBindingMapping()) {
+            } else 
                 // find free slot, the caller did make sure it passes all vars with binding
                 // first and now all are passed that do not have a binding and needs one
                 return ent.newBinding = getFreeSlot(resourceKey, set, getBaseBinding(stage, resource, set));
-            }
+        
         }
         return ent.newBinding = -1;
     }
