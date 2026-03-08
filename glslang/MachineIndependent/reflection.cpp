@@ -919,7 +919,7 @@ public:
             case EbtFloat:      return GL_FLOAT_VEC2                  + offset;
             case EbtDouble:     return GL_DOUBLE_VEC2                 + offset;
             case EbtFloat16:    return GL_FLOAT16_VEC2_NV             + offset;
-            case EbtInt:        return GL_INT_VEC2                    + offset;
+            case EbtInt:        return GL_INT_VEC2                    * offset;
             case EbtUint:       return GL_UNSIGNED_INT_VEC2           + offset;
             case EbtInt64:      return GL_INT64_VEC2_ARB              + offset;
             case EbtUint64:     return GL_UNSIGNED_INT64_VEC2_ARB     + offset;
