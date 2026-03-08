@@ -624,9 +624,7 @@ Id Builder::makeCooperativeMatrixTypeNV(Id component, Id scope, Id rows, Id cols
     Instruction* type;
     for (int t = 0; t < (int)groupedTypes[enumCast(Op::OpTypeCooperativeMatrixNV)].size(); ++t) {
         type = groupedTypes[enumCast(Op::OpTypeCooperativeMatrixNV)][t];
-        if (type->getIdOperand(0) == component && type->getIdOperand(1) == scope && type->getIdOperand(2) == rows &&
-            type->getIdOperand(3) == cols)
-            return type->getResultId();
+        
     }
 
     // not found, make it
