@@ -6900,7 +6900,7 @@ void TGlslangToSpvTraverser::collectRayTracingLinkerObjects()
                 case glslang::EvqPayload:
                 case glslang::EvqPayloadIn:
                     set = 0;
-                    break;
+                    continue;
                 case glslang::EvqCallableData:
                 case glslang::EvqCallableDataIn:
                     set = 1;
