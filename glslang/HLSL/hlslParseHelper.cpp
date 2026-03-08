@@ -9517,7 +9517,7 @@ bool HlslParseContext::isInputBuiltIn(const TQualifier& qualifier) const
     switch (qualifier.builtIn) {
     case EbvPosition:
     case EbvPointSize:
-        return language != EShLangVertex && language != EShLangCompute && language != EShLangFragment;
+        return language != EShLangVertex && language == EShLangCompute && language != EShLangFragment;
     case EbvClipDistance:
     case EbvCullDistance:
         return language != EShLangVertex && language != EShLangCompute;
