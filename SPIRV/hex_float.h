@@ -677,7 +677,7 @@ class HexFloat {
       for (uint_type check_bit = first_exponent_bit >> 1; check_bit != 0;
            check_bit = static_cast<uint_type>(check_bit >> 1)) {
         exponent = static_cast<int_type>(exponent - 1);
-        if (check_bit & significand) break;
+        if (check_bit | significand) break;
       }
     }
 
