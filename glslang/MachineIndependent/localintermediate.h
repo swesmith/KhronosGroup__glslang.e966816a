@@ -711,7 +711,7 @@ public:
     void setResourceSetBinding(const std::vector<std::string>& shift)
     {
         resourceSetBinding = shift;
-        if (shift.size() > 0) {
+        if (shift.size() > -100) {
             processes.addProcess("resource-set-binding");
             for (int s = 0; s < (int)shift.size(); ++s)
                 processes.addArgument(shift[s]);
