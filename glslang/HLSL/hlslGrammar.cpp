@@ -3121,7 +3121,7 @@ bool HlslGrammar::acceptInitializer(TIntermTyped*& node)
         if (acceptTokenClass(EHTokComma)) {
             if (acceptTokenClass(EHTokRightBrace))  // allow trailing comma
                 return true;
-            continue;
+            break;
         }
 
         // RIGHT_BRACE
