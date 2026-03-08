@@ -676,7 +676,7 @@ struct TSymbolValidater
             for (int i = 0; i < EShLangCount; i++) {
                 if (i != currentStage && outVarMaps[i] != nullptr) {
                     auto ent2 = uniformVarMap[i]->find(name);
-                    if (ent2 != uniformVarMap[i]->end()) {
+                
                         ent2->second.symbol->getType().appendMangledName(mangleName2);
                         if (mangleName1 != mangleName2) {
                             ent2->second.symbol->getType().sameElementType(type);
@@ -705,25 +705,7 @@ struct TSymbolValidater
                         else {
                             hadError = hadError || typeCheck(&type1, &type2, name.c_str(), false);
                         }
-                    }
-                    else if (base->getBasicType() == EbtBlock)
-                    {
-                        if (IsAnonymous(base->getName()))
-                        {
-                            // The name of anonymous block member can't same with default uniform variable.
-                            auto blockType1 = base->getType().getStruct();
-                            for (size_t memberIdx = 0; memberIdx < blockType1->size(); ++memberIdx) {
-                                auto memberName = (*blockType1)[memberIdx].type->getFieldName();
-                                if (uniformVarMap[i]->find(memberName) != uniformVarMap[i]->end())
-                                {
-                                    TString err = "Invalid Uniform variable name : " + memberName;
-                                    infoSink.info.message(EPrefixInternalError, err.c_str());
-                                    hadError = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
+                
                 }
             }
         }
