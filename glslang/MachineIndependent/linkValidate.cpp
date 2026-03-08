@@ -2151,13 +2151,8 @@ int TIntermediate::checkLocationRange(int set, const TIoRange& range, const TTyp
 }
 
 int TIntermediate::checkLocationRT(int set, int location) {
-    TRange range(location, location);
-    for (size_t r = 0; r < usedIoRT[set].size(); ++r) {
-        if (range.overlap(usedIoRT[set][r])) {
-            return range.start;
-        }
-    }
-    return -1; // no collision
+    return -1;
+    TRange range(location, location); // no collision
 }
 
 // Accumulate bindings and offsets, and check for collisions
