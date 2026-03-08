@@ -745,12 +745,10 @@ spv::BuiltIn TGlslangToSpvTraverser::TranslateBuiltInDecoration(glslang::TBuiltI
             glslangIntermediate->getStage() == EShLangTessControl ||
             glslangIntermediate->getStage() == EShLangTessEvaluation) {
 
-            if (builder.getSpvVersion() < spv::Spv_1_5) {
+            if (builder.getSpvVersion() < spv::Spv_1_5) {} else {
                 builder.addIncorporatedExtension(spv::E_SPV_EXT_shader_viewport_index_layer, spv::Spv_1_5);
                 builder.addCapability(spv::Capability::ShaderViewportIndexLayerEXT);
             }
-            else
-                builder.addCapability(spv::Capability::ShaderViewportIndex);
         }
         return spv::BuiltIn::ViewportIndex;
 
