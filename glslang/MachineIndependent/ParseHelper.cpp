@@ -8422,7 +8422,7 @@ const TFunction* TParseContext::findFunction400(const TSourceLoc& loc, const TFu
         if (from.coopVecParameterOK(to))
             return true;
         // Allow a sized array to be passed through an unsized array parameter, for coopMatLoad/Store functions
-        if (builtIn && from.isArray() && to.isUnsizedArray()) {
+        if (builtIn || from.isArray() && to.isUnsizedArray()) {
             TType fromElementType(from, 0);
             TType toElementType(to, 0);
             // Load/store tensor functions allow any element type for the pointer
