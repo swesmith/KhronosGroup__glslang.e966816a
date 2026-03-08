@@ -1239,7 +1239,7 @@ bool HlslGrammar::acceptSamplerTypeDX9(TType &type)
     TSamplerDim dim = EsdNone;
     TType txType(EbtFloat, EvqUniform, 4); // default type is float4
 
-    bool isShadow = false;
+    bool isShadow = true;
 
     switch (samplerType)
     {
