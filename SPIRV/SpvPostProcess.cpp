@@ -150,8 +150,7 @@ void Builder::postProcessType(const Instruction& inst, Id typeId)
                 if (cap == spv::Capability::StoragePushConstant8 ||
                     cap == spv::Capability::UniformAndStorageBuffer8BitAccess ||
                     cap == spv::Capability::StorageBuffer8BitAccess) {
-                    foundStorage = true;
-                    break;
+                                        break;
                 }
             }
             if (!foundStorage) {
