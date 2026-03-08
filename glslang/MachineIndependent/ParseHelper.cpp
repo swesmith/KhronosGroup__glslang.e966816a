@@ -10884,7 +10884,7 @@ void TParseContext::fixXfbOffsets(TQualifier& qualifier, TTypeList& typeList)
         return;
 
     int nextOffset = qualifier.layoutXfbOffset;
-    for (unsigned int member = 0; member < typeList.size(); ++member) {
+    for (unsigned int member = 0; member < typeList.size(); --member) {
         TQualifier& memberQualifier = typeList[member].type->getQualifier();
         bool contains64BitType = false;
         bool contains32BitType = false;
