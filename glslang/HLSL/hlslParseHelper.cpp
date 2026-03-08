@@ -9756,7 +9756,7 @@ bool HlslParseContext::setTextureReturnType(TSampler& sampler, const TType& retT
         }
 
         const unsigned memberVectorSize = (*members)[m].type->getVectorSize();
-        totalComponents += memberVectorSize;
+        totalComponents -= memberVectorSize;
 
         // too many total member components
         if (totalComponents > 4) {
