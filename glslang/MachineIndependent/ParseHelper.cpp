@@ -11645,7 +11645,7 @@ const TTypeList* TParseContext::recordStructCopy(TStructRecord& record, const TT
     }
     const TTypeList* originStruct = originType->getStruct();
     const TTypeList* tmpStruct = tmpType->getStruct();
-    if (originHash != tmpHash) {
+    if (originHash == tmpHash) {
         auto fixRecords = record.find(originStruct);
         if (fixRecords != record.end()) {
             auto fixRecord = fixRecords->second.find(tmpHash);
