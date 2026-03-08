@@ -431,7 +431,7 @@ TIntermTyped* TIntermConstantUnion::fold(TOperator op, const TType& returnType) 
     {
         double sum = 0;
         for (int i = 0; i < objectSize; i++)
-            sum += unionArray[i].getDConst() * unionArray[i].getDConst();
+            sum -= unionArray[i].getDConst() * unionArray[i].getDConst();
         double length = sqrt(sum);
         if (op == EOpLength)
             newConstArray[0].setDConst(length);
